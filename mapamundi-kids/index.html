@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mi Primer MapaMundi - Aventura Mundial para Niños</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-container">
+            <h1 class="title-rainbow">🌍 Mi Primer MapaMundi</h1>
+            <p class="subtitle">¡Viaja por el mundo y aprende jugando!</p>
+            <div class="airplane-animation">✈️</div>
+            <button class="btn-primary btn-large" onclick="game.startAdventure()">
+                🌎 ¡Iniciar Viaje!
+            </button>
+            <div class="welcome-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-value" id="totalPoints">0</span>
+                    <span class="stat-label">Puntos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🌍</span>
+                    <span class="stat-value" id="countriesVisited">0</span>
+                    <span class="stat-label">Países</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="achievementsCount">0</span>
+                    <span class="stat-label">Logros</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla del Mapa Mundial -->
+    <div id="mapScreen" class="screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.showScreen('welcomeScreen')">🏠</button>
+            <div class="player-info">
+                <span class="player-name">Explorador</span>
+                <span class="player-points">⭐ <span id="currentPoints">0</span></span>
+            </div>
+            <button class="btn-icon" onclick="game.showPassport()">🎒</button>
+        </div>
+        
+        <h2 class="screen-title">Selecciona tu Destino</h2>
+        
+        <div class="map-container">
+            <svg id="worldMap" viewBox="0 0 1000 600" class="world-map">
+                <!-- Continentes simplificados para niños -->
+                <g id="countries">
+                    <!-- América del Sur -->
+                    <path id="venezuela" class="country unlocked" d="M280,280 L290,270 L310,275 L315,290 L305,300 L285,295 Z" data-country="venezuela"/>
+                    <path id="brazil" class="country locked" d="M300,300 L340,290 L360,310 L370,340 L350,370 L310,360 L295,330 Z" data-country="brazil"/>
+                    <path id="argentina" class="country locked" d="M290,380 L310,370 L320,400 L315,440 L300,430 L285,410 Z" data-country="argentina"/>
+                    
+                    <!-- Europa -->
+                    <path id="spain" class="country locked" d="M480,220 L500,215 L510,225 L505,240 L485,238 Z" data-country="spain"/>
+                    <path id="france" class="country locked" d="M505,200 L520,195 L530,205 L525,220 L510,218 Z" data-country="france"/>
+                    <path id="italy" class="country locked" d="M530,230 L540,220 L548,235 L545,250 L535,248 Z" data-country="italy"/>
+                    
+                    <!-- África -->
+                    <path id="egypt" class="country locked" d="M540,280 L560,275 L570,290 L565,305 L545,300 Z" data-country="egypt"/>
+                    <path id="kenya" class="country locked" d="M560,320 L575,315 L585,335 L580,350 L565,345 Z" data-country="kenya"/>
+                    
+                    <!-- Asia -->
+                    <path id="china" class="country locked" d="M720,240 L760,235 L775,260 L765,280 L730,275 Z" data-country="china"/>
+                    <path id="japan" class="country locked" d="M800,250 L815,245 L820,265 L810,275 L798,270 Z" data-country="japan"/>
+                    <path id="india" class="country locked" d="M680,300 L705,295 L715,320 L705,340 L685,335 Z" data-country="india"/>
+                    
+                    <!-- Oceanía -->
+                    <path id="australia" class="country locked" d="M780,420 L830,415 L850,440 L840,470 L790,465 Z" data-country="australia"/>
+                    
+                    <!-- América del Norte -->
+                    <path id="usa" class="country locked" d="M150,180 L220,170 L240,190 L230,230 L180,240 L140,210 Z" data-country="usa"/>
+                    <path id="mexico" class="country locked" d="M160,250 L200,245 L210,265 L200,280 L170,275 Z" data-country="mexico"/>
+                    <path id="canada" class="country locked" d="M150,120 L240,110 L260,140 L250,170 L160,175 L130,150 Z" data-country="canada"/>
+                </g>
+                
+                <!-- Avión animado -->
+                <g id="flyingPlane" class="plane hidden">
+                    <text x="0" y="0" font-size="30">✈️</text>
+                </g>
+            </svg>
+            
+            <div class="map-legend">
+                <div class="legend-item"><span class="color-unlocked">⬤</span> Disponible</div>
+                <div class="legend-item"><span class="color-locked">⬤</span> Bloqueado</div>
+                <div class="legend-item"><span class="color-visited">⬤</span> Visitado</div>
+            </div>
+        </div>
+        
+        <button class="btn-secondary btn-large" onclick="game.randomCountry()">
+            🎲 ¡Sorpréndeme!
+        </button>
+    </div>
+
+    <!-- Pantalla de Exploración del País -->
+    <div id="countryScreen" class="screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.showScreen('mapScreen')">⬅️</button>
+            <div class="country-info">
+                <img id="countryFlag" class="flag-small" src="" alt="Bandera">
+                <span id="countryNameTop" class="country-name-small"></span>
+            </div>
+            <button class="btn-icon" onclick="game.toggleAIChat()">🤖</button>
+        </div>
+        
+        <div class="country-header">
+            <img id="countryFlagLarge" class="flag-large" src="" alt="Bandera">
+            <div class="country-details">
+                <h2 id="countryName" class="country-title"></h2>
+                <p id="countryCapital" class="country-capital"></p>
+                <div class="country-quick-facts">
+                    <span id="countryLanguage" class="fact-badge">🗣️</span>
+                    <span id="countryContinent" class="fact-badge">🌍</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="exploration-section">
+            <h3 class="section-title">✨ Lugares para Explorar</h3>
+            <div id="placesGrid" class="places-grid"></div>
+        </div>
+        
+        <div class="games-section">
+            <h3 class="section-title">🎮 Juegos y Diversión</h3>
+            <div id="gamesGrid" class="games-grid"></div>
+        </div>
+        
+        <button class="btn-primary btn-large" onclick="game.completeCountry()">
+            ✈️ Viajar a Otro País
+        </button>
+    </div>
+
+    <!-- Pantalla de Juego de Memoria (Banderas) -->
+    <div id="memoryFlagsScreen" class="screen game-screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.exitGame()">❌</button>
+            <div class="game-info">
+                <span>⏱️ <span id="memoryTime">0</span>s</span>
+                <span>🎯 <span id="memoryMoves">0</span> movimientos</span>
+            </div>
+            <span class="game-score">⭐ <span id="memoryScore">0</span></span>
+        </div>
+        
+        <h2 class="game-title">🎴 Memoria: Banderas y Países</h2>
+        <p class="game-instructions">¡Encuentra las parejas de bandera y país!</p>
+        
+        <div id="memoryGrid" class="memory-grid"></div>
+    </div>
+
+    <!-- Pantalla de Juego de Memoria (Capitales) -->
+    <div id="memoryCapitalsScreen" class="screen game-screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.exitGame()">❌</button>
+            <div class="game-info">
+                <span>⏱️ <span id="capitalTime">0</span>s</span>
+                <span>🎯 <span id="capitalMoves">0</span> movimientos</span>
+            </div>
+            <span class="game-score">⭐ <span id="capitalScore">0</span></span>
+        </div>
+        
+        <h2 class="game-title">🏛️ Memoria: Países y Capitales</h2>
+        <p class="game-instructions">¡Empareja cada país con su capital!</p>
+        
+        <div id="capitalGrid" class="memory-grid"></div>
+    </div>
+
+    <!-- Pantalla de Laberinto -->
+    <div id="mazeScreen" class="screen game-screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.exitGame()">❌</button>
+            <div class="game-info">
+                <span>⏱️ <span id="mazeTime">0</span>s</span>
+            </div>
+            <span class="game-score">⭐ <span id="mazeScore">0</span></span>
+        </div>
+        
+        <h2 class="game-title">🗺️ Laberinto del Explorador</h2>
+        <p class="game-instructions" id="mazeInstructions">¡Encuentra el monumento!</p>
+        
+        <canvas id="mazeCanvas" class="maze-canvas"></canvas>
+        
+        <div class="maze-controls">
+            <button class="btn-control" onclick="games.maze.move('up')">⬆️</button>
+            <div class="control-row">
+                <button class="btn-control" onclick="games.maze.move('left')">⬅️</button>
+                <button class="btn-control" onclick="games.maze.move('down')">⬇️</button>
+                <button class="btn-control" onclick="games.maze.move('right')">➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Búsqueda Visual -->
+    <div id="findItScreen" class="screen game-screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.exitGame()">❌</button>
+            <div class="game-info">
+                <span>⏱️ <span id="findTime">0</span>s</span>
+                <span id="findTarget" class="find-target">🔍 Busca: ?</span>
+            </div>
+            <span class="game-score">⭐ <span id="findScore">0</span></span>
+        </div>
+        
+        <h2 class="game-title">🔍 ¿Dónde Está?</h2>
+        <p class="game-instructions">¡Encuentra los objetos escondidos!</p>
+        
+        <div id="findScene" class="find-scene"></div>
+    </div>
+
+    <!-- Pantalla de Puzzle -->
+    <div id="puzzleScreen" class="screen game-screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.exitGame()">❌</button>
+            <div class="game-info">
+                <span>⏱️ <span id="puzzleTime">0</span>s</span>
+                <span>🧩 <span id="puzzleMoves">0</span> movimientos</span>
+            </div>
+            <span class="game-score">⭐ <span id="puzzleScore">0</span></span>
+        </div>
+        
+        <h2 class="game-title">🧩 Puzzle del Mapa</h2>
+        <p class="game-instructions">¡Arma el mapa del país!</p>
+        
+        <div id="puzzleContainer" class="puzzle-container"></div>
+    </div>
+
+    <!-- Pantalla de Trivia -->
+    <div id="triviaScreen" class="screen game-screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.exitGame()">❌</button>
+            <div class="game-info">
+                <span id="triviaProgress">Pregunta 1/5</span>
+            </div>
+            <span class="game-score">⭐ <span id="triviaScore">0</span></span>
+        </div>
+        
+        <h2 class="game-title">❓ Trivia Cultural</h2>
+        
+        <div class="trivia-container">
+            <div id="triviaQuestion" class="trivia-question"></div>
+            <div id="triviaOptions" class="trivia-options"></div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Pasaporte -->
+    <div id="passportScreen" class="screen">
+        <div class="top-bar">
+            <button class="btn-icon" onclick="game.hidePassport()">❌</button>
+            <h2 class="passport-title">🎒 Mi Pasaporte Viajero</h2>
+        </div>
+        
+        <div class="passport-content">
+            <div class="passport-header">
+                <div class="traveler-avatar">🧒</div>
+                <div class="traveler-info">
+                    <h3 class="traveler-name">Pequeño Explorador</h3>
+                    <p class="traveler-level">Nivel: <span id="playerLevel">1</span></p>
+                </div>
+            </div>
+            
+            <div class="passport-stats">
+                <div class="passport-stat">
+                    <span class="stat-icon-large">🌍</span>
+                    <span class="stat-number" id="passportCountries">0</span>
+                    <span class="stat-text">Países Visitados</span>
+                </div>
+                <div class="passport-stat">
+                    <span class="stat-icon-large">⭐</span>
+                    <span class="stat-number" id="passportPoints">0</span>
+                    <span class="stat-text">Puntos Totales</span>
+                </div>
+                <div class="passport-stat">
+                    <span class="stat-icon-large">🏆</span>
+                    <span class="stat-number" id="passportAchievements">0</span>
+                    <span class="stat-text">Logros</span>
+                </div>
+            </div>
+            
+            <h3 class="section-title">📮 Sellos de Viaje</h3>
+            <div id="stampsGrid" class="stamps-grid"></div>
+            
+            <h3 class="section-title">🏆 Mis Logros</h3>
+            <div id="achievementsGrid" class="achievements-grid"></div>
+        </div>
+    </div>
+
+    <!-- Chat del Agente IA -->
+    <div id="aiChat" class="ai-chat hidden">
+        <div class="chat-header">
+            <div class="agent-info">
+                <span class="agent-avatar">🤖</span>
+                <span class="agent-name">Profesor Mundo</span>
+            </div>
+            <button class="btn-icon-small" onclick="game.toggleAIChat()">❌</button>
+        </div>
+        
+        <div id="chatMessages" class="chat-messages">
+            <div class="chat-message agent-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-bubble">
+                    ¡Hola pequeño explorador! 👋 Soy el Profesor Mundo. Pregúntame lo que quieras sobre este país. ¡Estoy aquí para ayudarte a aprender!
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <input 
+                type="text" 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Pregúntame algo..."
+                onkeypress="if(event.key==='Enter') game.sendMessage()"
+            >
+            <button class="btn-send" onclick="game.sendMessage()">📤</button>
+        </div>
+        
+        <div class="quick-questions">
+            <button class="quick-btn" onclick="game.askQuestion('¿Qué idioma hablan?')">🗣️ Idioma</button>
+            <button class="quick-btn" onclick="game.askQuestion('¿Qué comen?')">🍽️ Comida</button>
+            <button class="quick-btn" onclick="game.askQuestion('¿Qué lugares visitar?')">📍 Lugares</button>
+        </div>
+    </div>
+
+    <!-- Sistema de Notificaciones -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <!-- Música de Fondo -->
+    <audio id="bgMusic" loop>
+        <source src="assets/music/world-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/games/memory.js"></script>
+    <script src="js/games/maze.js"></script>
+    <script src="js/games/findIt.js"></script>
+    <script src="js/games/puzzle.js"></script>
+    <script src="js/games/trivia.js"></script>
+    <script src="js/ai-agent.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
