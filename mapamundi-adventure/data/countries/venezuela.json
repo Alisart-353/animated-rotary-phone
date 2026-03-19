@@ -1,0 +1,228 @@
+{
+  "id": "venezuela",
+  "name": "Venezuela",
+  "capital": "Caracas",
+  "continent": "América del Sur",
+  "flag": "🇻🇪",
+  "coordinates": {
+    "x": 25,
+    "y": 45
+  },
+  "description": "Venezuela es un país increíble en América del Sur, famoso por sus paisajes diversos: desde playas caribeñas hasta la montaña más alta del país, el Pico Bolívar.",
+  "facts": [
+    "Idioma: Español",
+    "Moneda: Bolívar",
+    "Población: ~28 millones",
+    "Comida típica: Arepas, Pabellón Criollo"
+  ],
+  "locations": [
+    {
+      "id": "salto-angel",
+      "name": "Salto Ángel",
+      "type": "natural",
+      "description": "¡La cascada más alta del mundo! Con 979 metros de altura, el agua cae desde lo alto de una montaña llamada Auyantepui.",
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2387CEEB'/%3E%3Cstop offset='100%25' stop-color='%23E0F6FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23sky)' width='400' height='300'/%3E%3Cpath fill='%236B4423' d='M 0 200 L 150 50 L 250 80 L 400 220 L 400 300 L 0 300 Z'/%3E%3Cpath fill='%23228B22' d='M 0 190 L 150 50 L 250 80 L 400 210 L 400 220 L 0 200 Z'/%3E%3Cpath fill='%23ADD8E6' opacity='0.6' d='M 180 50 L 185 250 L 175 250 Z'/%3E%3Cpath fill='white' opacity='0.8' d='M 50 100 Q 60 105 55 110 M 300 80 Q 310 85 305 90 M 200 150 Q 210 155 205 160'/%3E%3C/svg%3E",
+      "facts": [
+        "979 metros de altura",
+        "En el Parque Nacional Canaima",
+        "Los indígenas Pemón lo llaman 'Kerepakupai Merú'",
+        "El agua se convierte en niebla antes de llegar al suelo"
+      ],
+      "didYouKnow": "¿Sabías que el Salto Ángel es 15 veces más alto que las Cataratas del Niágara?"
+    },
+    {
+      "id": "plaza-bolivar",
+      "name": "Plaza Bolívar de Caracas",
+      "type": "monument",
+      "description": "El corazón de la capital de Venezuela. En el centro hay una estatua de Simón Bolívar, el héroe que liberó a Venezuela y otros países de Sudamérica.",
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%2387CEEB' width='400' height='300'/%3E%3Crect fill='%23808080' y='250' width='400' height='50'/%3E%3Crect fill='%23D3D3D3' x='100' y='100' width='200' height='150'/%3E%3Cpath fill='%236B4423' d='M 190 100 L 200 50 L 210 100 Z'/%3E%3Ccircle cx='200' cy='120' r='15' fill='%23FFD700'/%3E%3Crect fill='%23228B22' x='20' y='240' width='30' height='30' rx='15'/%3E%3Crect fill='%23228B22' x='350' y='240' width='30' height='30' rx='15'/%3E%3Cpath fill='%23FFD700' d='M 200 220 L 200 180 M 190 200 L 210 200'/%3E%3C/svg%3E",
+      "facts": [
+        "Construida en 1567",
+        "Hay 4 caminos que llegan a la plaza",
+        "Rodeada de edificios históricos",
+        "Lugar de celebraciones importantes"
+      ],
+      "didYouKnow": "Simón Bolívar nació muy cerca de esta plaza y liberó 5 países de América del Sur."
+    },
+    {
+      "id": "pico-bolivar",
+      "name": "Pico Bolívar (Los Andes)",
+      "type": "natural",
+      "description": "¡La montaña más alta de Venezuela! Está en Los Andes y tiene nieve en la cima todo el año. Puedes subir en teleférico.",
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='mountain-sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A90E2'/%3E%3Cstop offset='100%25' stop-color='%2387CEEB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23mountain-sky)' width='400' height='300'/%3E%3Cpath fill='%23696969' d='M 0 300 L 100 150 L 200 50 L 300 150 L 400 300 Z'/%3E%3Cpath fill='white' d='M 200 50 L 150 120 L 250 120 Z'/%3E%3Cpath fill='%23228B22' d='M 0 280 L 400 280 L 400 300 L 0 300 Z'/%3E%3Ccircle cx='100' cy='100' r='20' fill='white' opacity='0.7'/%3E%3Ccircle cx='320' cy='120' r='25' fill='white' opacity='0.7'/%3E%3C/svg%3E",
+      "facts": [
+        "4,978 metros de altura",
+        "Tiene nieve permanente",
+        "Teleférico más alto del mundo (antes)",
+        "Parte de la Cordillera de Los Andes"
+      ],
+      "didYouKnow": "En Los Andes de Venezuela hace mucho frío, ¡pero a pocas horas está la playa con calor!"
+    },
+    {
+      "id": "medanos-coro",
+      "name": "Médanos de Coro (Desierto)",
+      "type": "natural",
+      "description": "¡Un desierto en Venezuela! Dunas de arena gigantes que cambian de forma con el viento. Parece estar en el Sahara, pero es en Venezuela.",
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='desert-sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFD700'/%3E%3Cstop offset='100%25' stop-color='%23FFA500'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23desert-sky)' width='400' height='300'/%3E%3Cellipse cx='200' cy='80' rx='60' ry='60' fill='%23FFD700' opacity='0.8'/%3E%3Cpath fill='%23F4A460' d='M 0 200 Q 100 150 200 200 T 400 200 L 400 300 L 0 300 Z'/%3E%3Cpath fill='%23DEB887' d='M 0 250 Q 150 220 300 250 T 400 250 L 400 300 L 0 300 Z'/%3E%3Cpath fill='%23D2B48C' opacity='0.5' d='M 50 220 Q 80 210 110 220 M 250 180 Q 280 170 310 180'/%3E%3C/svg%3E",
+      "facts": [
+        "30,000 hectáreas de dunas",
+        "Declarado Parque Nacional en 1974",
+        "Las dunas se mueven con el viento",
+        "Arena de color amarillo-naranja"
+      ],
+      "didYouKnow": "Algunos cactus sobreviven en el desierto, y hay lagartijas que caminan sobre la arena caliente."
+    },
+    {
+      "id": "playa-morrocoy",
+      "name": "Playas de Morrocoy",
+      "type": "natural",
+      "description": "Playas paradisíacas con agua cristalina de color turquesa. Hay cayos (pequeñas islas) con arenas blancas y palmeras.",
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='ocean' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300CED1'/%3E%3Cstop offset='100%25' stop-color='%231E90FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23ocean)' width='400' height='300'/%3E%3Cellipse cx='200' cy='250' rx='300' ry='50' fill='%23F0E68C'/%3E%3Crect fill='%238B4513' x='180' y='180' width='10' height='70'/%3E%3Cpath fill='%23228B22' d='M 185 180 Q 170 160 160 180 M 185 180 Q 200 160 210 180 M 185 180 Q 185 150 180 170'/%3E%3Ccircle cx='100' cy='80' r='30' fill='%23FFD700' opacity='0.9'/%3E%3Cpath fill='white' opacity='0.3' d='M 0 180 Q 50 175 100 180 T 200 180 T 300 180 T 400 180 L 400 190 L 0 190 Z'/%3E%3C/svg%3E",
+      "facts": [
+        "Agua color turquesa",
+        "Más de 20 cayos e islas",
+        "Arrecifes de coral",
+        "Peces de colores y tortugas"
+      ],
+      "didYouKnow": "En Morrocoy puedes ver flamencos rosados y nadar con peces de muchos colores."
+    }
+  ],
+  "culturalInfo": {
+    "language": "Español",
+    "currency": "Bolívar",
+    "typicalFood": [
+      {
+        "name": "Arepa",
+        "description": "Pan redondo hecho de maíz, se rellena con queso, carne, pollo, aguacate y muchas cosas más.",
+        "emoji": "🫓"
+      },
+      {
+        "name": "Pabellón Criollo",
+        "description": "El plato nacional: arroz, caraotas negras (frijoles), carne mechada y tajadas de plátano frito.",
+        "emoji": "🍛"
+      },
+      {
+        "name": "Tequeños",
+        "description": "Palitos de masa de trigo rellenos de queso blanco y fritos. ¡Son deliciosos!",
+        "emoji": "🧀"
+      }
+    ],
+    "animals": [
+      {
+        "name": "Turpial",
+        "description": "Ave nacional de Venezuela, es amarillo y negro, y canta muy bonito.",
+        "emoji": "🐦"
+      },
+      {
+        "name": "Oso Frontino",
+        "description": "También llamado oso de anteojos, vive en las montañas de Los Andes.",
+        "emoji": "🐻"
+      },
+      {
+        "name": "Jaguar",
+        "description": "El felino más grande de América, vive en las selvas venezolanas.",
+        "emoji": "🐆"
+      },
+      {
+        "name": "Anaconda",
+        "description": "La serpiente más grande del mundo, vive en los ríos de Venezuela.",
+        "emoji": "🐍"
+      }
+    ],
+    "music": "Joropo (música tradicional con arpa, cuatro y maracas)",
+    "traditions": [
+      "Carnaval de Venezuela",
+      "Diablos Danzantes de Yare",
+      "Semana Santa",
+      "Navidad con hallacas y pan de jamón"
+    ]
+  },
+  "games": [
+    {
+      "id": "memory-flags",
+      "type": "memory",
+      "title": "Memoria: Banderas y Países",
+      "description": "Encuentra las parejas de banderas y nombres de países",
+      "difficulty": "easy"
+    },
+    {
+      "id": "memory-capitals",
+      "type": "memory",
+      "title": "Memoria: Países y Capitales",
+      "description": "Empareja cada país con su capital",
+      "difficulty": "medium"
+    },
+    {
+      "id": "maze-angel",
+      "type": "maze",
+      "title": "Laberinto del Salto Ángel",
+      "description": "Ayuda al explorador a llegar a la cascada",
+      "difficulty": "medium"
+    },
+    {
+      "id": "search-plaza",
+      "type": "search",
+      "title": "Encuentra a Bolívar",
+      "description": "Busca la estatua de Simón Bolívar en la multitud",
+      "difficulty": "easy"
+    },
+    {
+      "id": "puzzle-map",
+      "type": "puzzle",
+      "title": "Rompecabezas del Mapa",
+      "description": "Arma el mapa de Venezuela",
+      "difficulty": "hard"
+    },
+    {
+      "id": "trivia",
+      "type": "trivia",
+      "title": "Trivia de Venezuela",
+      "description": "Responde preguntas sobre lo que aprendiste",
+      "difficulty": "medium",
+      "questions": [
+        {
+          "question": "¿Cuál es la cascada más alta del mundo?",
+          "options": ["Cataratas del Niágara", "Salto Ángel", "Iguazú", "Victoria"],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué comida venezolana está hecha de maíz?",
+          "options": ["Pizza", "Arepa", "Hamburguesa", "Sushi"],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál es el ave nacional de Venezuela?",
+          "options": ["Águila", "Turpial", "Loro", "Cóndor"],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué idioma se habla en Venezuela?",
+          "options": ["Inglés", "Portugués", "Francés", "Español"],
+          "correct": 3
+        },
+        {
+          "question": "¿Dónde hay un desierto en Venezuela?",
+          "options": ["Médanos de Coro", "Amazonas", "Caracas", "Playa"],
+          "correct": 0
+        }
+      ]
+    }
+  ],
+  "aiPrompts": {
+    "systemContext": "Eres un guía turístico amigable y educativo especializado en Venezuela. Hablas con niños de 5-10 años de manera simple, divertida y clara. Siempre usas ejemplos que puedan entender y comparaciones con cosas que conocen. Respondes con máximo 3-4 frases cortas. Usas emojis ocasionalmente.",
+    "examples": [
+      {
+        "question": "¿Por qué hay nieve en los Andes si Venezuela tiene calor?",
+        "answer": "¡Excelente pregunta! 🏔️ Cuando subes muy alto en las montañas, hace mucho frío, aunque el país esté cerca del Ecuador. Es como cuando subes en un avión: mientras más alto, más frío. ¡En el Pico Bolívar siempre hay nieve!"
+      },
+      {
+        "question": "¿Quién fue Simón Bolívar?",
+        "answer": "Simón Bolívar fue un héroe muy valiente 🦸‍♂️. Hace mucho tiempo, hace más de 200 años, ayudó a liberar a Venezuela y otros países de América del Sur. Por eso le dicen 'El Libertador' y tiene estatuas en muchas plazas."
+      }
+    ]
+  },
+  "unlockRequirements": {
+    "points": 0,
+    "prerequisiteCountries": []
+  }
+}
