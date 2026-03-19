@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mi Primer Mapamundi Inteligente - Aventura Mundial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Inicio -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-container">
+            <h1 class="rainbow-text">🌍 Mi Primer Mapamundi Inteligente</h1>
+            <p class="welcome-subtitle">¡Viaja por el mundo y aprende jugando!</p>
+            <div class="airplane-intro">✈️</div>
+            <button class="btn-primary pulse" onclick="gameController.startJourney()">
+                🌎 Iniciar mi Aventura
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla del Mapa Mundial -->
+    <div id="mapScreen" class="screen">
+        <div class="top-bar">
+            <div class="user-stats">
+                <span>🏆 <span id="totalPoints">0</span> puntos</span>
+                <span>🌍 <span id="countriesVisited">0</span> países</span>
+                <span>⭐ <span id="totalStars">0</span> estrellas</span>
+            </div>
+            <button class="btn-passport" onclick="gameController.showPassport()">🎒 Mi Pasaporte</button>
+        </div>
+
+        <div class="map-container">
+            <svg id="worldMap" viewBox="0 0 1000 600">
+                <!-- El mapa se generará dinámicamente -->
+            </svg>
+            <div id="airplane" class="airplane hidden">✈️</div>
+        </div>
+
+        <div class="bottom-controls">
+            <button class="btn-secondary" onclick="gameController.showInstructions()">❓ Ayuda</button>
+            <button class="btn-secondary" onclick="gameController.toggleAgent()">🤖 Asistente</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Exploración del País -->
+    <div id="explorationScreen" class="screen">
+        <div class="exploration-header">
+            <button class="btn-back" onclick="gameController.returnToMap()">← Volver al Mapa</button>
+            <div class="country-info">
+                <img id="countryFlag" src="" alt="Bandera" class="flag-image">
+                <div>
+                    <h2 id="countryName">País</h2>
+                    <p id="countryCapital">Capital</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exploration-content">
+            <!-- Lugares icónicos -->
+            <div class="places-grid" id="placesGrid">
+                <!-- Se llenará dinámicamente -->
+            </div>
+
+            <!-- Botón de juegos -->
+            <div class="games-section">
+                <h3>🎮 Juegos de <span id="gameCountryName"></span></h3>
+                <div class="games-grid" id="gamesGrid">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Información cultural -->
+            <div class="culture-section" id="cultureSection">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+
+        <button class="btn-primary btn-next-country" onclick="gameController.chooseNextCountry()">
+            ✈️ Viajar a Otro País
+        </button>
+    </div>
+
+    <!-- Pantalla de Juegos -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <button class="btn-back" onclick="gameController.exitGame()">← Salir</button>
+            <h2 id="gameTitle">Juego</h2>
+            <div class="game-stats">
+                <span>⭐ <span id="gameStars">0</span></span>
+                <span id="gameTimer">0:00</span>
+            </div>
+        </div>
+
+        <div id="gameContainer" class="game-container">
+            <!-- El juego se cargará aquí dinámicamente -->
+        </div>
+
+        <div class="game-controls" id="gameControls">
+            <!-- Controles específicos del juego -->
+        </div>
+    </div>
+
+    <!-- Panel del Agente IA -->
+    <div id="agentPanel" class="agent-panel hidden">
+        <div class="agent-header">
+            <h3>🤖 Tu Asistente de Viajes</h3>
+            <button class="btn-close" onclick="gameController.toggleAgent()">×</button>
+        </div>
+        <div class="agent-messages" id="agentMessages">
+            <div class="agent-message bot">
+                <p>¡Hola! 👋 Soy tu guía de viajes. Pregúntame lo que quieras sobre los países que visites.</p>
+            </div>
+        </div>
+        <div class="agent-input">
+            <input type="text" id="agentInput" placeholder="Pregúntame algo..."
+                   onkeypress="if(event.key==='Enter') aiAgent.sendMessage()">
+            <button onclick="aiAgent.sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Pasaporte -->
+    <div id="passportModal" class="modal hidden">
+        <div class="modal-content passport-content">
+            <button class="btn-close" onclick="gameController.hidePassport()">×</button>
+            <h2>🎒 Mi Pasaporte del Viajero</h2>
+
+            <div class="passport-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="passportCountries">0</div>
+                    <div class="stat-label">Países Visitados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="passportStars">0</div>
+                    <div class="stat-label">Estrellas Ganadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="passportGames">0</div>
+                    <div class="stat-label">Juegos Completados</div>
+                </div>
+            </div>
+
+            <div class="stamps-grid" id="stampsGrid">
+                <!-- Sellos de países visitados -->
+            </div>
+
+            <div class="achievements-section">
+                <h3>🏆 Logros Desbloqueados</h3>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Logros -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recompensa -->
+    <div id="rewardModal" class="modal hidden">
+        <div class="modal-content reward-content">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <h2 class="celebration-title">🎉 ¡Felicitaciones! 🎉</h2>
+            <div class="reward-details" id="rewardDetails">
+                <!-- Detalles de recompensa -->
+            </div>
+            <button class="btn-primary" onclick="gameController.hideReward()">¡Continuar!</button>
+        </div>
+    </div>
+
+    <!-- Modal de Instrucciones -->
+    <div id="instructionsModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="btn-close" onclick="gameController.hideInstructions()">×</button>
+            <h2>📖 ¿Cómo Jugar?</h2>
+            <div class="instructions-list">
+                <div class="instruction-item">
+                    <span class="instruction-icon">🌍</span>
+                    <div>
+                        <h4>Selecciona un País</h4>
+                        <p>Haz clic en cualquier país del mapa para comenzar tu aventura.</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">✈️</span>
+                    <div>
+                        <h4>Viaja en Avión</h4>
+                        <p>Observa cómo tu avión vuela hacia el destino elegido.</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🏛️</span>
+                    <div>
+                        <h4>Explora Lugares</h4>
+                        <p>Descubre monumentos, naturaleza y cultura del país.</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🎮</span>
+                    <div>
+                        <h4>Juega y Aprende</h4>
+                        <p>Completa juegos divertidos para ganar estrellas y puntos.</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🎒</span>
+                    <div>
+                        <h4>Colecciona Sellos</h4>
+                        <p>Cada país visitado te dará un sello para tu pasaporte.</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🤖</span>
+                    <div>
+                        <h4>Pregunta al Asistente</h4>
+                        <p>Si tienes dudas, el asistente te ayudará con información.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="utils.js"></script>
+    <script src="games.js"></script>
+    <script src="ai-agent.js"></script>
+    <script src="animations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
