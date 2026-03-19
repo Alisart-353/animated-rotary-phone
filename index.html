@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✈️ Mi Primer Mapamundi - Aventura Mundial para Niños</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <div class="airplane-loader">✈️</div>
+                <h1>Mi Primer Mapamundi</h1>
+                <p>Preparando tu aventura...</p>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Menu Screen -->
+        <div id="menu-screen" class="screen">
+            <div class="menu-content">
+                <div class="menu-header">
+                    <div class="logo">🌍</div>
+                    <h1>Mi Primer Mapamundi</h1>
+                    <p class="subtitle">¡Aventura Mundial para Niños!</p>
+                </div>
+                
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-icon">🎒</span>
+                        <span class="stat-value" id="visited-count">0</span>
+                        <span class="stat-label">Países</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="total-stars">0</span>
+                        <span class="stat-label">Estrellas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-value" id="achievements-count">0</span>
+                        <span class="stat-label">Logros</span>
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <button class="btn btn-primary btn-large" id="btn-start-journey">
+                        <span class="btn-icon">🌎</span>
+                        <span class="btn-text">Iniciar Viaje</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-passport">
+                        <span class="btn-icon">📔</span>
+                        <span class="btn-text">Mi Pasaporte</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-achievements">
+                        <span class="btn-icon">🏆</span>
+                        <span class="btn-text">Logros</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="menu-decorations">
+                <div class="cloud cloud-1">☁️</div>
+                <div class="cloud cloud-2">☁️</div>
+                <div class="airplane-small">✈️</div>
+            </div>
+        </div>
+
+        <!-- World Map Screen -->
+        <div id="map-screen" class="screen">
+            <div class="map-header">
+                <button class="btn-back" id="btn-back-menu">
+                    <span>←</span> Menú
+                </button>
+                <h2>¿A dónde quieres ir?</h2>
+                <div class="airplane-mini">✈️</div>
+            </div>
+            
+            <div class="map-container">
+                <svg id="world-map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
+                    <!-- Simplified world map paths -->
+                    <g id="countries" class="countries-group">
+                        <!-- North America -->
+                        <path id="usa" class="country" d="M150,120 L280,120 L290,180 L250,200 L180,190 L150,160 Z" data-country="usa"></path>
+                        <path id="canada" class="country" d="M140,80 L300,80 L310,120 L280,120 L150,120 L130,100 Z" data-country="canada"></path>
+                        <path id="mexico" class="country" d="M150,200 L220,200 L230,260 L180,280 L140,260 Z" data-country="mexico"></path>
+                        
+                        <!-- South America -->
+                        <path id="venezuela" class="country" d="M280,280 L340,270 L350,320 L300,340 L270,310 Z" data-country="venezuela"></path>
+                        <path id="brazil" class="country" d="M300,340 L420,320 L440,420 L350,450 L290,400 Z" data-country="brazil"></path>
+                        <path id="argentina" class="country" d="M300,450 L380,440 L380,520 L320,530 L290,500 Z" data-country="argentina"></path>
+                        <path id="colombia" class="country" d="M240,300 L280,280 L300,340 L260,350 Z" data-country="colombia"></path>
+                        <path id="peru" class="country" d="M240,350 L290,340 L280,420 L230,430 Z" data-country="peru"></path>
+                        
+                        <!-- Europe -->
+                        <path id="spain" class="country" d="M440,150 L490,145 L495,190 L450,200 L435,175 Z" data-country="spain"></path>
+                        <path id="france" class="country" d="M460,130 L510,125 L520,170 L470,175 L455,155 Z" data-country="france"></path>
+                        <path id="germany" class="country" d="M500,110 L550,105 L555,145 L510,150 L495,130 Z" data-country="germany"></path>
+                        <path id="uk" class="country" d="M440,100 L475,95 L480,120 L445,125 L435,115 Z" data-country="uk"></path>
+                        <path id="italy" class="country" d="M505,155 L535,150 L540,195 L515,200 L500,175 Z" data-country="italy"></path>
+                        
+                        <!-- Africa -->
+                        <path id="egypt" class="country" d="M540,220 L590,215 L595,270 L550,275 L535,250 Z" data-country="egypt"></path>
+                        <path id="south-africa" class="country" d="M530,420 L600,410 L610,470 L550,480 L520,450 Z" data-country="south-africa"></path>
+                        <path id="nigeria" class="country" d="M470,300 L530,295 L535,350 L480,355 Z" data-country="nigeria"></path>
+                        
+                        <!-- Asia -->
+                        <path id="china" class="country" d="M720,160 L850,150 L860,230 L750,240 L710,200 Z" data-country="china"></path>
+                        <path id="japan" class="country" d="M880,170 L920,165 L925,210 L890,215 L875,195 Z" data-country="japan"></path>
+                        <path id="india" class="country" d="M680,220 L750,210 L760,300 L700,310 L670,270 Z" data-country="india"></path>
+                        <path id="russia" class="country" d="M560,60 L900,50 L910,110 L600,120 L550,90 Z" data-country="russia"></path>
+                        
+                        <!-- Oceania -->
+                        <path id="australia" class="country" d="M800,380 L920,370 L930,450 L820,460 L790,420 Z" data-country="australia"></path>
+                    </g>
+                    
+                    <!-- Flight path animation -->
+                    <path id="flight-path" class="flight-path" d="" fill="none"></path>
+                    
+                    <!-- Airplane -->
+                    <g id="airplane" class="airplane">
+                        <text x="0" y="0" font-size="24">✈️</text>
+                    </g>
+                </svg>
+                
+                <!-- Country info tooltip -->
+                <div id="country-tooltip" class="country-tooltip hidden">
+                    <div class="tooltip-content">
+                        <span class="tooltip-flag" id="tooltip-flag"></span>
+                        <span class="tooltip-name" id="tooltip-name"></span>
+                        <span class="tooltip-status" id="tooltip-status"></span>
+                    </div>
+                    <button class="btn btn-primary btn-small" id="btn-travel">¡Viajar!</button>
+                </div>
+            </div>
+            
+            <!-- Country list -->
+            <div class="country-list">
+                <h3>Países Disponibles</h3>
+                <div class="country-chips" id="country-chips"></div>
+            </div>
+        </div>
+
+        <!-- Travel Animation Screen -->
+        <div id="travel-screen" class="screen">
+            <div class="travel-content">
+                <div class="destination-info">
+                    <span class="dest-flag" id="dest-flag">🇻🇪</span>
+                    <h2 id="dest-country">Venezuela</h2>
+                    <p id="dest-trivia">¿Sabías que Venezuela tiene el salto Angel más alto del mundo?</p>
+                </div>
+                
+                <div class="flight-animation">
+                    <div class="sky">
+                        <div class="cloud c1">☁️</div>
+                        <div class="cloud c2">☁️</div>
+                        <div class="cloud c3">☁️</div>
+                        <div class="cloud c4">☁️</div>
+                    </div>
+                    <div class="airplane-flying" id="airplane-flying">✈️</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="flight-progress"></div>
+                </div>
+                <p class="travel-status" id="travel-status">Despegando...</p>
+            </div>
+        </div>
+
+        <!-- Country Exploration Screen -->
+        <div id="exploration-screen" class="screen">
+            <div class="exploration-header">
+                <button class="btn-back" id="btn-back-map">
+                    <span>←</span> Volver al Mapa
+                </button>
+                <div class="country-title">
+                    <span class="explore-flag" id="explore-flag">🇻🇪</span>
+                    <h2 id="explore-country-name">Venezuela</h2>
+                </div>
+                <button class="btn-chat" id="btn-open-chat">💬</button>
+            </div>
+            
+            <div class="exploration-content">
+                <!-- Tab Navigation -->
+                <div class="explore-tabs">
+                    <button class="tab-btn active" data-tab="explore">
+                        <span>🔍</span> Explorar
+                    </button>
+                    <button class="tab-btn" data-tab="games">
+                        <span>🎮</span> Juegos
+                    </button>
+                    <button class="tab-btn" data-tab="culture">
+                        <span>🎨</span> Cultura
+                    </button>
+                </div>
+                
+                <!-- Explore Tab -->
+                <div class="tab-content active" id="tab-explore">
+                    <div class="explore-grid" id="explore-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+                
+                <!-- Games Tab -->
+                <div class="tab-content" id="tab-games">
+                    <div class="games-grid" id="games-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+                
+                <!-- Culture Tab -->
+                <div class="tab-content" id="tab-culture">
+                    <div class="culture-content" id="culture-content">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Memory Game Screen -->
+        <div id="memory-game-screen" class="screen">
+            <div class="game-header">
+                <button class="btn-back" id="btn-back-memory">
+                    <span>←</span> Volver
+                </button>
+                <h2>🧠 Memoria: Banderas</h2>
+                <div class="game-stats">
+                    <span id="memory-moves">Movimientos: 0</span>
+                    <span id="memory-pairs">Pares: 0/6</span>
+                </div>
+            </div>
+            
+            <div class="memory-board" id="memory-board">
+                <!-- Cards generated dynamically -->
+            </div>
+            
+            <div class="game-complete hidden" id="memory-complete">
+                <div class="complete-content">
+                    <h3>🎉 ¡Excelente!</h3>
+                    <p>Completaste el juego en <span id="memory-final-moves">0</span> movimientos</p>
+                    <div class="stars-earned">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-memory-restart">Jugar de Nuevo</button>
+                    <button class="btn btn-secondary" id="btn-memory-back">Volver</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Puzzle Game Screen -->
+        <div id="puzzle-game-screen" class="screen">
+            <div class="game-header">
+                <button class="btn-back" id="btn-back-puzzle">
+                    <span>←</span> Volver
+                </button>
+                <h2>🧩 Puzzle del Mapa</h2>
+                <span id="puzzle-timer">00:00</span>
+            </div>
+            
+            <div class="puzzle-container" id="puzzle-container">
+                <!-- Puzzle pieces generated dynamically -->
+            </div>
+            
+            <div class="puzzle-preview" id="puzzle-preview">
+                <p>Imagen de referencia:</p>
+                <canvas id="puzzle-target"></canvas>
+            </div>
+        </div>
+
+        <!-- Trivia Game Screen -->
+        <div id="trivia-game-screen" class="screen">
+            <div class="game-header">
+                <button class="btn-back" id="btn-back-trivia">
+                    <span>←</span> Volver
+                </button>
+                <h2>❓ Trivia Rápida</h2>
+            </div>
+            
+            <div class="trivia-content" id="trivia-content">
+                <div class="trivia-question" id="trivia-question">
+                    <span class="question-flag" id="trivia-flag">🇻🇪</span>
+                    <p id="trivia-text">¿Cuál es la capital de Venezuela?</p>
+                </div>
+                
+                <div class="trivia-options" id="trivia-options">
+                    <!-- Options generated dynamically -->
+                </div>
+                
+                <div class="trivia-progress">
+                    <span id="trivia-current">1</span>/<span id="trivia-total">5</span>
+                </div>
+            </div>
+            
+            <div class="trivia-result hidden" id="trivia-result">
+                <h3 id="trivia-result-title">¡Muy Bien!</h3>
+                <p id="trivia-score">3 de 5 correctas</p>
+                <button class="btn btn-primary" id="btn-trivia-restart">Jugar de Nuevo</button>
+            </div>
+        </div>
+
+        <!-- AI Chat Screen -->
+        <div id="chat-screen" class="screen">
+            <div class="chat-header">
+                <button class="btn-back" id="btn-close-chat">
+                    <span>←</span> Volver
+                </button>
+                <div class="chat-assistant">
+                    <span class="assistant-avatar">🤖</span>
+                    <div class="assistant-info">
+                        <span class="assistant-name">Amigo Viajero</span>
+                        <span class="assistant-status">en línea</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    <span class="msg-avatar">🤖</span>
+                    <div class="msg-content">
+                        <p>¡Hola! Soy tu amigo viajero. 🌟 ¿Quieres saber algo sobre <span id="chat-country-name">Venezuela</span>? ¡Pregúntame lo que quieras!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-suggestions" id="chat-suggestions">
+                <button class="suggestion-btn">¿Qué idioma hablan?</button>
+                <button class="suggestion-btn">¿Qué comida tienen?</button>
+                <button class="suggestion-btn">¿Qué lugares visitar?</button>
+                <button class="suggestion-btn">¿Quién vive allá?</button>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button class="btn-send" id="btn-send">
+                    <span>➤</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Passport Screen -->
+        <div id="passport-screen" class="screen">
+            <div class="passport-header">
+                <button class="btn-back" id="btn-back-passport">
+                    <span>←</span> Volver
+                </button>
+                <h2>📔 Mi Pasaporte</h2>
+            </div>
+            
+            <div class="passport-content">
+                <div class="passport-cover">
+                    <div class="passport-stamps" id="passport-stamps">
+                        <!-- Stamps added dynamically -->
+                    </div>
+                </div>
+                
+                <div class="passport-info">
+                    <h3>🏆 Mi Estadísticas</h3>
+                    <div class="passport-stats">
+                        <div class="passport-stat">
+                            <span class="ps-icon">🌍</span>
+                            <span class="ps-value" id="ps-count">0</span>
+                            <span class="ps-label">Países Visitados</span>
+                        </div>
+                        <div class="passport-stat">
+                            <span class="ps-icon">⭐</span>
+                            <span class="ps-value" id="ps-stars">0</span>
+                            <span class="ps-label">Estrellas Totales</span>
+                        </div>
+                        <div class="passport-stat">
+                            <span class="ps-icon">🎮</span>
+                            <span class="ps-value" id="ps-games">0</span>
+                            <span class="ps-label">Juegos Completados</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-visited-list" id="country-visited-list">
+                    <h3>🌎 Países que he visitado</h3>
+                    <div class="visited-countries" id="visited-countries">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Screen -->
+        <div id="achievements-screen" class="screen">
+            <div class="achievements-header">
+                <button class="btn-back" id="btn-back-achievements">
+                    <span>←</span> Volver
+                </button>
+                <h2>🏆 Mis Logros</h2>
+            </div>
+            
+            <div class="achievements-content" id="achievements-list">
+                <!-- Achievements generated dynamically -->
+            </div>
+        </div>
+
+        <!-- Reward Screen -->
+        <div id="reward-screen" class="screen">
+            <div class="reward-content">
+                <div class="confetti"></div>
+                <div class="reward-card">
+                    <h2>🎉 ¡Felicidades!</h2>
+                    <p>Completaste la exploración de</p>
+                    <span class="reward-country" id="reward-country-name">Venezuela</span>
+                    <div class="reward-stars" id="reward-stars">
+                        <span>⭐</span><span>⭐</span><span>⭐</span>
+                    </div>
+                    <div class="reward-stamp" id="reward-stamp">
+                        <span class="stamp-flag">🇻🇪</span>
+                        <span class="stamp-date" id="stamp-date"></span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-continue-travel">✈️ Continuar Viajando</button>
+                    <button class="btn btn-secondary" id="btn-back-to-menu">🏠 Menú Principal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/countries.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
