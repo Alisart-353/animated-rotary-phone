@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Mi Primer Mapamundi - Aventura educativa para niños">
+    <meta name="theme-color" content="#4A90D9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>✈️ Mi Primer Mapamundi - Aventura Mundial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen active">
+            <div class="loading-content">
+                <div class="airplane-loader">✈️</div>
+                <h1 class="loading-title">Mi Primer Mapamundi</h1>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <p class="loading-text">Preparando tu aventura...</p>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen">
+            <div class="welcome-bg">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+            <div class="welcome-content">
+                <div class="logo-container">
+                    <div class="earth-spin">🌍</div>
+                    <h1 class="app-title">Mi Primer<br><span class="highlight">Mapamundi</span></h1>
+                </div>
+                <p class="welcome-subtitle">¡Conviértete en un explorador del mundo!</p>
+                <div class="welcome-characters">
+                    <span class="character" data-delay="0">🚀</span>
+                    <span class="character" data-delay="200">🎒</span>
+                    <span class="character" data-delay="400">🔭</span>
+                    <span class="character" data-delay="600">🎯</span>
+                    <span class="character" data-delay="800">⭐</span>
+                </div>
+                <div class="name-input-container" id="name-input-container">
+                    <label for="player-name" class="input-label">¿Cómo te llamas, explorador?</label>
+                    <input type="text" id="player-name" class="name-input" placeholder="Escribe tu nombre" maxlength="20" autocomplete="off">
+                </div>
+                <button id="start-adventure" class="btn btn-primary btn-large btn-animated">
+                    <span class="btn-icon">🌎</span>
+                    <span class="btn-text">¡Iniciar Viaje!</span>
+                </button>
+                <button id="continue-adventure" class="btn btn-secondary btn-large" style="display:none;">
+                    <span class="btn-icon">✈️</span>
+                    <span class="btn-text">Continuar Aventura</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <div class="menu-header">
+                <div class="player-info">
+                    <div class="avatar-display" id="avatar-display">🧒</div>
+                    <div class="player-stats">
+                        <h2 id="player-greeting">¡Hola, Explorador!</h2>
+                        <div class="stats-row">
+                            <span class="stat-item" title="Países visitados">
+                                <span class="stat-icon">🌍</span>
+                                <span id="countries-visited">0</span>/195
+                            </span>
+                            <span class="stat-item" title="Puntos totales">
+                                <span class="stat-icon">⭐</span>
+                                <span id="total-points">0</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <button id="passport-btn" class="btn btn-icon-only" title="Mi Pasaporte">📔</button>
+                <button id="settings-btn" class="btn btn-icon-only" title="Configuración">⚙️</button>
+            </div>
+
+            <div class="menu-content">
+                <h2 class="section-title">¿A dónde quieres viajar?</h2>
+                <div class="region-buttons">
+                    <button class="region-btn" data-region="americas">🌎 América</button>
+                    <button class="region-btn" data-region="europe">🏰 Europa</button>
+                    <button class="region-btn" data-region="asia">🏯 Asia</button>
+                    <button class="region-btn" data-region="africa">🦁 África</button>
+                    <button class="region-btn" data-region="oceania">🏝️ Oceanía</button>
+                    <button class="region-btn" data-region="all">🌍 Mundo</button>
+                </div>
+
+                <div class="quick-actions">
+                    <button id="random-trip-btn" class="btn btn-random">
+                        <span>🎲</span> Viaje Sorpresa
+                    </button>
+                    <button id="explore-btn" class="btn btn-explore">
+                        <span>🔍</span> Explorar
+                    </button>
+                </div>
+
+                <div class="recent-visits" id="recent-visits">
+                    <h3 class="subsection-title">Tus últimas aventuras</h3>
+                    <div class="recent-grid" id="recent-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- World Map Screen -->
+        <div id="world-map" class="screen">
+            <div class="map-header">
+                <button id="back-to-menu" class="btn btn-back">← Menú</button>
+                <h2 id="region-title">El Mundo</h2>
+                <div class="map-legend">
+                    <span class="legend-item"><span class="dot visited"></span> Visitado</span>
+                    <span class="legend-item"><span class="dot locked"></span> Por explorar</span>
+                </div>
+            </div>
+            <div class="map-container" id="map-container">
+                <svg id="world-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet"></svg>
+                <div class="airplane" id="airplane">✈️</div>
+            </div>
+            <div class="country-info-panel" id="country-info-panel">
+                <div class="panel-header">
+                    <span class="country-flag" id="panel-flag">🚩</span>
+                    <h3 class="country-name" id="panel-country-name">País</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="info-row">
+                        <span class="info-label">🏛️ Capital:</span>
+                        <span class="info-value" id="panel-capital">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">🗣️ Idioma:</span>
+                        <span class="info-value" id="panel-language">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">💰 Moneda:</span>
+                        <span class="info-value" id="panel-currency">-</span>
+                    </div>
+                </div>
+                <div class="panel-actions">
+                    <button id="travel-btn" class="btn btn-travel">
+                        <span>✈️</span> ¡Viajar ahora!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel Animation Screen -->
+        <div id="travel-animation" class="screen">
+            <div class="flight-bg">
+                <div class="stars"></div>
+                <div class="clouds-layer">
+                    <div class="moving-cloud cloud-a"></div>
+                    <div class="moving-cloud cloud-b"></div>
+                    <div class="moving-cloud cloud-c"></div>
+                </div>
+            </div>
+            <div class="flight-info">
+                <div class="flight-path">
+                    <span class="origin" id="flight-origin">🌍</span>
+                    <div class="path-line">
+                        <div class="plane-dotted">✈️</div>
+                    </div>
+                    <span class="destination" id="flight-destination">🏁</span>
+                </div>
+                <h2 class="destination-name" id="destination-name">Viajando a...</h2>
+                <p class="flight-message">¡El avión está despegando!</p>
+            </div>
+        </div>
+
+        <!-- Country Exploration Screen -->
+        <div id="country-exploration" class="screen">
+            <div class="exploration-header">
+                <button id="back-from-exploration" class="btn btn-back">← Volver</button>
+                <div class="country-title">
+                    <span class="flag-large" id="explore-flag">🚩</span>
+                    <h2 id="explore-country-name">País</h2>
+                </div>
+                <div class="explore-progress">
+                    <span class="progress-icon">🎯</span>
+                    <span id="explore-points">0</span> pts
+                </div>
+            </div>
+
+            <div class="exploration-content">
+                <!-- Country Intro Card -->
+                <div class="intro-card" id="intro-card">
+                    <div class="intro-flag-container">
+                        <span class="intro-flag" id="intro-flag">🚩</span>
+                    </div>
+                    <div class="intro-info">
+                        <h3 class="intro-title" id="intro-title">¡Bienvenido a!</h3>
+                        <p class="intro-facts" id="intro-facts"></p>
+                    </div>
+                    <button id="start-exploring" class="btn btn-primary">
+                        <span>🔍</span> ¡Explorar!
+                    </button>
+                </div>
+
+                <!-- Exploration Categories -->
+                <div class="exploration-categories" id="exploration-categories" style="display:none;">
+                    <h3 class="category-section-title">¿Qué quieres descubrir?</h3>
+                    <div class="category-grid">
+                        <button class="category-btn" data-category="monuments">
+                            <span class="cat-icon">🏛️</span>
+                            <span class="cat-label">Monumentos</span>
+                            <span class="cat-status" id="status-monuments">🔓</span>
+                        </button>
+                        <button class="category-btn" data-category="nature">
+                            <span class="cat-icon">🌿</span>
+                            <span class="cat-label">Naturaleza</span>
+                            <span class="cat-status" id="status-nature">🔓</span>
+                        </button>
+                        <button class="category-btn" data-category="food">
+                            <span class="cat-icon">🍽️</span>
+                            <span class="cat-label">Comida</span>
+                            <span class="cat-status" id="status-food">🔓</span>
+                        </button>
+                        <button class="category-btn" data-category="culture">
+                            <span class="cat-icon">🎭</span>
+                            <span class="cat-label">Cultura</span>
+                            <span class="cat-status" id="status-culture">🔓</span>
+                        </button>
+                        <button class="category-btn" data-category="animals">
+                            <span class="cat-icon">🐾</span>
+                            <span class="cat-label">Animales</span>
+                            <span class="cat-status" id="status-animals">🔓</span>
+                        </button>
+                        <button class="category-btn" data-category="games">
+                            <span class="cat-icon">🎮</span>
+                            <span class="cat-label">¡Jugar!</span>
+                            <span class="cat-status" id="status-games">🔓</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Detail View -->
+                <div class="category-detail" id="category-detail" style="display:none;">
+                    <button id="back-to-categories" class="btn btn-back-sm">← Volver</button>
+                    <div class="detail-header">
+                        <span class="detail-icon" id="detail-icon">🏛️</span>
+                        <h3 class="detail-title" id="detail-title">Monumentos</h3>
+                    </div>
+                    <div class="detail-content" id="detail-content"></div>
+                    <button id="play-game-btn" class="btn btn-primary btn-game" style="display:none;">
+                        <span>🎮</span> ¡Jugar para ganar puntos!
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Assistant Chat Button -->
+            <button id="ai-assistant-btn" class="ai-chat-btn">
+                <span class="ai-avatar">🤖</span>
+                <span class="ai-text">¿Dudas?</span>
+            </button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button id="exit-game" class="btn btn-back">← Salir</button>
+                <div class="game-info">
+                    <span class="game-type" id="game-type">🎮</span>
+                    <span class="game-score">
+                        <span id="current-score">0</span> pts
+                    </span>
+                </div>
+                <div class="game-timer" id="game-timer" style="display:none;">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="timer-display">60</span>s
+                </div>
+            </div>
+
+            <div class="game-container" id="game-container">
+                <!-- Games will be dynamically loaded here -->
+            </div>
+
+            <div class="game-result" id="game-result" style="display:none;">
+                <div class="result-icon" id="result-icon">🎉</div>
+                <h2 class="result-title" id="result-title">¡Excelente!</h2>
+                <p class="result-message" id="result-message">Has ganado</p>
+                <div class="result-score">
+                    <span class="score-earned" id="score-earned">+50</span>
+                    <span class="score-label">puntos</span>
+                </div>
+                <div class="result-actions">
+                    <button id="replay-game" class="btn btn-secondary">
+                        <span>🔄</span> Jugar otra vez
+                    </button>
+                    <button id="next-action" class="btn btn-primary">
+                        <span>➡️</span> Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat Modal -->
+        <div id="ai-chat-modal" class="modal">
+            <div class="modal-content chat-modal">
+                <div class="chat-header">
+                    <div class="chat-ai-info">
+                        <span class="chat-ai-avatar">🤖</span>
+                        <div class="chat-ai-details">
+                            <h4>Explorador IA</h4>
+                            <span class="chat-status">Siempre listo para ayudarte</span>
+                        </div>
+                    </div>
+                    <button id="close-chat" class="btn btn-close">×</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message message-ai">
+                        <span class="msg-avatar">🤖</span>
+                        <div class="msg-bubble">
+                            <p>¡Hola, explorador! 👋 Soy tu asistente de viaje. ¿Quieres saber algo sobre este país? ¡Pregúntame lo que quieras!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <div class="suggestions" id="chat-suggestions">
+                        <button class="suggestion-btn">¿Qué idioma hablan?</button>
+                        <button class="suggestion-btn">¿Qué comida tienen?</button>
+                        <button class="suggestion-btn">¿Hay monuments famosos?</button>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chat-input" class="chat-input" placeholder="Escribe tu pregunta...">
+                        <button id="send-chat" class="btn btn-send">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passport Modal -->
+        <div id="passport-modal" class="modal">
+            <div class="modal-content passport-modal">
+                <div class="passport-cover">
+                    <div class="passport-stamp-bg">📔</div>
+                    <h2 class="passport-title">Pasaporte del Viajero</h2>
+                    <p class="passport-owner" id="passport-owner">Nombre del Explorador</p>
+                </div>
+                <div class="passport-pages">
+                    <div class="passport-page active">
+                        <h3 class="page-title">🏆 Mis Logros</h3>
+                        <div class="achievements-grid" id="achievements-grid"></div>
+                        <div class="total-stats">
+                            <div class="stat-box">
+                                <span class="stat-number" id="stat-countries">0</span>
+                                <span class="stat-label">Países</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="stat-points">0</span>
+                                <span class="stat-label">Puntos</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="stat-games">0</span>
+                                <span class="stat-label">Juegos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="passport-page">
+                        <h3 class="page-title">✈️ Sellos de Viaje</h3>
+                        <div class="stamps-grid" id="stamps-grid"></div>
+                    </div>
+                </div>
+                <button id="close-passport" class="btn btn-close">×</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content settings-modal">
+                <h2 class="settings-title">⚙️ Configuración</h2>
+                <div class="setting-item">
+                    <label for="sound-toggle">🔊 Efectos de sonido</label>
+                    <input type="checkbox" id="sound-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label for="music-toggle">🎵 Música</label>
+                    <input type="checkbox" id="music-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label for="difficulty-select">📊 Dificultad</label>
+                    <select id="difficulty-select">
+                        <option value="easy">Fácil</option>
+                        <option value="medium" selected>Normal</option>
+                        <option value="hard">Difícil</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="avatar-select">🧒 Tu Avatar</label>
+                    <div class="avatar-selector" id="avatar-selector">
+                        <button class="avatar-option selected" data-avatar="🧒">🧒</button>
+                        <button class="avatar-option" data-avatar="👦">👦</button>
+                        <button class="avatar-option" data-avatar="👧">👧</button>
+                        <button class="avatar-option" data-avatar="🧑">🧑</button>
+                        <button class="avatar-option" data-avatar="🧒🏽">🧒🏽</button>
+                        <button class="avatar-option" data-avatar="🦸">🦸</button>
+                        <button class="avatar-option" data-avatar="🦹">🦹</button>
+                        <button class="avatar-option" data-avatar="🥷">🥷</button>
+                    </div>
+                </div>
+                <button id="reset-progress" class="btn btn-danger">🗑️ Reiniciar Progreso</button>
+                <button id="close-settings" class="btn btn-secondary">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Souvenir Photo Modal -->
+        <div id="souvenir-modal" class="modal">
+            <div class="modal-content souvenir-modal">
+                <div class="souvenir-frame">
+                    <div class="souvenir-photo" id="souvenir-photo"></div>
+                    <div class="souvenir-caption">
+                        <p class="souvenir-text" id="souvenir-text">¡Recuerdo de mi viaje!</p>
+                        <p class="souvenir-date" id="souvenir-date"></p>
+                    </div>
+                </div>
+                <div class="souvenir-actions">
+                    <button id="download-souvenir" class="btn btn-primary">
+                        <span>📥</span> Descargar
+                    </button>
+                    <button id="close-souvenir" class="btn btn-secondary">
+                        <span>✈️</span> Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completion Modal -->
+        <div id="completion-modal" class="modal">
+            <div class="modal-content completion-modal">
+                <div class="completion-animation">
+                    <span class="confetti">🎉</span>
+                    <span class="confetti">⭐</span>
+                    <span class="confetti">🏆</span>
+                    <span class="confetti">🎊</span>
+                    <span class="confetti">✨</span>
+                </div>
+                <div class="completion-content">
+                    <span class="completion-icon" id="completion-icon">🎊</span>
+                    <h2 class="completion-title" id="completion-title">¡Felicidades!</h2>
+                    <p class="completion-message" id="completion-message">Has completado tu exploración</p>
+                    <div class="completion-rewards">
+                        <div class="reward-item">
+                            <span class="reward-icon">⭐</span>
+                            <span class="reward-amount" id="reward-points">+100</span>
+                        </div>
+                        <div class="reward-item">
+                            <span class="reward-icon">📔</span>
+                            <span class="reward-text" id="reward-stamp">Sello conseguido</span>
+                        </div>
+                    </div>
+                    <div class="new-achievement" id="new-achievement" style="display:none;">
+                        <span class="achievement-badge">🏅</span>
+                        <p>¡Nuevo logro desbloqueado!</p>
+                        <span class="achievement-name" id="achievement-name"></span>
+                    </div>
+                </div>
+                <div class="completion-actions">
+                    <button id="view-passport-btn" class="btn btn-secondary">
+                        <span>📔</span> Ver Pasaporte
+                    </button>
+                    <button id="continue-travel-btn" class="btn btn-primary">
+                        <span>✈️</span> Nuevo Viaje
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="sound-click" preload="auto">
+        <source src="data:audio/wav;base64,UklGRl9vT19teleWVRkA" type="audio/wav">
+    </audio>
+    <audio id="sound-success" preload="auto">
+        <source src="data:audio/wav;base64,UklGRl9vT19teleWVRkA" type="audio/wav">
+    </audio>
+    <audio id="sound-error" preload="auto">
+        <source src="data:audio/wav;base64,UklGRl9vT19teleWVRkA" type="audio/wav">
+    </audio>
+    <audio id="sound-airplane" preload="auto">
+        <source src="data:audio/wav;base64,UklGRl9vT19teleWVRkA" type="audio/wav">
+    </audio>
+
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
