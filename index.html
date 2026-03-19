@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mi Primer Mapamundi Inteligente - Aventura Mundial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de Carga -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="airplane-loader">✈️</div>
+            <h1>🌍 Mi Primer Mapamundi Inteligente</h1>
+            <p>Preparando tu aventura...</p>
+        </div>
+    </div>
+
+    <!-- Pantalla Principal: Mapamundi -->
+    <div id="main-screen" class="screen">
+        <header class="main-header">
+            <div class="header-left">
+                <h1>🌍 Mi Mapamundi</h1>
+            </div>
+            <div class="header-right">
+                <button id="passport-btn" class="icon-btn" title="Mi Pasaporte">
+                    🎒 <span class="badge" id="countries-visited">0</span>
+                </button>
+                <button id="achievements-btn" class="icon-btn" title="Logros">
+                    🏆 <span class="badge" id="total-achievements">0</span>
+                </button>
+                <div class="points-display">
+                    ⭐ <span id="total-points">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="map-container">
+            <div id="world-map" class="world-map">
+                <!-- Países interactivos -->
+                <div class="country-marker" data-country="venezuela" style="top: 35%; left: 28%;">
+                    <div class="marker-pin">📍</div>
+                    <div class="marker-label">Venezuela</div>
+                </div>
+                <div class="country-marker locked" data-country="mexico" style="top: 28%; left: 18%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">México</div>
+                </div>
+                <div class="country-marker locked" data-country="brasil" style="top: 45%; left: 35%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">Brasil</div>
+                </div>
+                <div class="country-marker locked" data-country="espana" style="top: 22%; left: 48%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">España</div>
+                </div>
+                <div class="country-marker locked" data-country="francia" style="top: 20%; left: 50%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">Francia</div>
+                </div>
+                <div class="country-marker locked" data-country="egipto" style="top: 30%; left: 54%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">Egipto</div>
+                </div>
+                <div class="country-marker locked" data-country="japon" style="top: 25%; left: 80%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">Japón</div>
+                </div>
+                <div class="country-marker locked" data-country="australia" style="top: 60%; left: 82%;">
+                    <div class="marker-pin">🔒</div>
+                    <div class="marker-label">Australia</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-panel">
+            <button id="start-journey-btn" class="primary-btn pulse">
+                ✈️ Iniciar Viaje
+            </button>
+            <button id="chat-agent-btn" class="secondary-btn">
+                🤖 Hablar con mi Guía
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Vuelo -->
+    <div id="flight-screen" class="screen">
+        <div class="flight-animation">
+            <div class="airplane">✈️</div>
+            <div class="clouds">
+                <div class="cloud">☁️</div>
+                <div class="cloud">☁️</div>
+                <div class="cloud">☁️</div>
+            </div>
+            <div class="flight-info">
+                <h2>Volando hacia...</h2>
+                <h1 id="destination-country">Venezuela</h1>
+                <p id="destination-flag">🇻🇪</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Exploración del País -->
+    <div id="exploration-screen" class="screen">
+        <header class="exploration-header">
+            <button id="back-to-map-btn" class="icon-btn">← Mapa</button>
+            <div class="country-info">
+                <span id="current-flag">🇻🇪</span>
+                <h2 id="current-country">Venezuela</h2>
+            </div>
+            <div class="exploration-points">⭐ <span id="country-points">0</span></div>
+        </header>
+
+        <div class="exploration-content">
+            <div class="places-carousel" id="places-carousel">
+                <!-- Se llenará dinámicamente -->
+            </div>
+
+            <div class="games-section">
+                <h3>🎮 Juegos y Actividades</h3>
+                <div class="games-grid" id="games-grid">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+
+            <div class="exploration-actions">
+                <button id="next-country-btn" class="primary-btn">
+                    ✈️ Viajar a Otro País
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Juego -->
+    <div id="game-screen" class="screen">
+        <header class="game-header">
+            <button id="exit-game-btn" class="icon-btn">← Salir</button>
+            <h2 id="game-title">Juego</h2>
+            <div class="game-score">⭐ <span id="game-score">0</span></div>
+        </header>
+        <div id="game-container" class="game-container">
+            <!-- El contenido del juego se cargará aquí -->
+        </div>
+    </div>
+
+    <!-- Modal de Pasaporte -->
+    <div id="passport-modal" class="modal">
+        <div class="modal-content passport-content">
+            <button class="close-modal">×</button>
+            <h2>🎒 Mi Pasaporte de Viajero</h2>
+            <div class="passport-stats">
+                <div class="stat">
+                    <span class="stat-value" id="passport-countries">0</span>
+                    <span class="stat-label">Países Visitados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="passport-stamps">0</span>
+                    <span class="stat-label">Sellos Coleccionados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="passport-points">0</span>
+                    <span class="stat-label">Puntos Totales</span>
+                </div>
+            </div>
+            <div id="stamps-collection" class="stamps-collection">
+                <!-- Sellos se agregarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Logros -->
+    <div id="achievements-modal" class="modal">
+        <div class="modal-content achievements-content">
+            <button class="close-modal">×</button>
+            <h2>🏆 Mis Logros</h2>
+            <div id="achievements-list" class="achievements-list">
+                <!-- Logros se agregarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Chat con Agente -->
+    <div id="chat-modal" class="modal">
+        <div class="modal-content chat-content">
+            <button class="close-modal">×</button>
+            <h2>🤖 Tu Guía de Viajes</h2>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message agent-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-text">
+                        ¡Hola pequeño explorador! Soy tu guía de viajes. ¿Qué quieres saber sobre el mundo?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button id="send-chat-btn">Enviar</button>
+            </div>
+            <div class="quick-questions">
+                <button class="quick-q" data-question="¿Qué idioma hablan aquí?">🗣️ ¿Qué idioma?</button>
+                <button class="quick-q" data-question="¿Qué comen aquí?">🍽️ ¿Qué comen?</button>
+                <button class="quick-q" data-question="¿Qué lugares puedo visitar?">🏛️ ¿Qué visitar?</button>
+                <button class="quick-q" data-question="Cuéntame algo divertido">🎉 Algo divertido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recompensa -->
+    <div id="reward-modal" class="modal">
+        <div class="modal-content reward-content">
+            <div class="reward-animation">🎉</div>
+            <h2>¡Felicidades!</h2>
+            <p id="reward-message">Has completado tu visita</p>
+            <div class="reward-stamp" id="reward-stamp">
+                <!-- Sello del país -->
+            </div>
+            <div class="reward-points">
+                +<span id="reward-points-value">100</span> ⭐
+            </div>
+            <button id="claim-reward-btn" class="primary-btn">¡Genial!</button>
+        </div>
+    </div>
+
+    <!-- Audio (oculto) -->
+    <audio id="background-music" loop>
+        <source src="assets/music/world-theme.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound">
+        <source src="assets/sounds/click.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="success-sound">
+        <source src="assets/sounds/success.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="flight-sound">
+        <source src="assets/sounds/airplane.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/data.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/agent.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
