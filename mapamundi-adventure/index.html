@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mi Aventura por el Mundo - Viaja y Aprende</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Bubblegum+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Audio Background -->
+    <audio id="backgroundMusic" loop>
+        <source src="assets/sounds/background-music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Sonidos de efectos -->
+    <audio id="clickSound" src="assets/sounds/click.mp3"></audio>
+    <audio id="successSound" src="assets/sounds/success.mp3"></audio>
+    <audio id="planeSound" src="assets/sounds/plane.mp3"></audio>
+    <audio id="winSound" src="assets/sounds/win.mp3"></audio>
+
+    <!-- Pantalla de Inicio -->
+    <div id="homeScreen" class="screen active">
+        <div class="stars"></div>
+        <div class="home-container">
+            <div class="logo-container animate-bounce">
+                <h1 class="main-title">
+                    ✈️ Mi Aventura por el Mundo
+                </h1>
+                <p class="subtitle">Viaja, explora y aprende jugando</p>
+            </div>
+            
+            <div class="home-character">
+                <img src="assets/images/explorer-kid.png" alt="Explorador" class="explorer-avatar" onerror="this.style.display='none'">
+            </div>
+
+            <div class="home-buttons">
+                <button class="btn btn-primary btn-large" onclick="gameApp.showScreen('mapScreen')">
+                    🌎 Iniciar Viaje
+                </button>
+                <button class="btn btn-secondary" onclick="gameApp.showScreen('passportScreen')">
+                    🎒 Mi Pasaporte
+                </button>
+                <button class="btn btn-secondary" onclick="gameApp.showScreen('achievementsScreen')">
+                    🏆 Mis Logros
+                </button>
+                <button class="btn btn-secondary" onclick="gameApp.showScreen('chatScreen')">
+                    🤖 Hablar con Guía
+                </button>
+            </div>
+
+            <div class="settings-icon" onclick="gameApp.toggleMusic()">
+                🔊
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla del Mapa Mundial -->
+    <div id="mapScreen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="gameApp.showScreen('homeScreen')">⬅️ Inicio</button>
+            <h2>🗺️ Selecciona tu Destino</h2>
+            <div class="points-display">⭐ <span id="totalPoints">0</span></div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-filters">
+                <select id="continentFilter" onchange="gameApp.filterByContinent(this.value)">
+                    <option value="all">🌍 Todos los Continentes</option>
+                    <option value="america">🌎 América</option>
+                    <option value="europe">🇪🇺 Europa</option>
+                    <option value="asia">🌏 Asia</option>
+                    <option value="africa">🦁 África</option>
+                    <option value="oceania">🦘 Oceanía</option>
+                </select>
+                
+                <button class="btn btn-magic" onclick="gameApp.randomCountry()">
+                    🎲 País Aleatorio
+                </button>
+            </div>
+
+            <div class="world-map">
+                <svg id="worldMapSvg" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- El mapa SVG se generará dinámicamente -->
+                </svg>
+                
+                <!-- Mapa interactivo simplificado -->
+                <div class="interactive-map">
+                    <div class="country-marker" data-country="venezuela" style="top: 45%; left: 28%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇻🇪 Venezuela</span>
+                    </div>
+                    <div class="country-marker" data-country="colombia" style="top: 42%; left: 26%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇨🇴 Colombia</span>
+                    </div>
+                    <div class="country-marker" data-country="brasil" style="top: 50%; left: 32%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇧🇷 Brasil</span>
+                    </div>
+                    <div class="country-marker" data-country="argentina" style="top: 65%; left: 28%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇦🇷 Argentina</span>
+                    </div>
+                    <div class="country-marker" data-country="mexico" style="top: 35%; left: 18%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇲🇽 México</span>
+                    </div>
+                    <div class="country-marker" data-country="españa" style="top: 28%; left: 48%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇪🇸 España</span>
+                    </div>
+                    <div class="country-marker" data-country="francia" style="top: 25%; left: 50%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇫🇷 Francia</span>
+                    </div>
+                    <div class="country-marker" data-country="italia" style="top: 28%; left: 52%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇮🇹 Italia</span>
+                    </div>
+                    <div class="country-marker" data-country="japon" style="top: 32%; left: 85%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇯🇵 Japón</span>
+                    </div>
+                    <div class="country-marker" data-country="china" style="top: 30%; left: 78%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇨🇳 China</span>
+                    </div>
+                    <div class="country-marker" data-country="australia" style="top: 68%; left: 82%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇦🇺 Australia</span>
+                    </div>
+                    <div class="country-marker" data-country="egipto" style="top: 35%; left: 58%;">
+                        <div class="marker-pulse"></div>
+                        <span class="country-label">🇪🇬 Egipto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animación del Avión -->
+    <div id="planeAnimation" class="plane-animation">
+        <div class="plane">✈️</div>
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Exploración del País -->
+    <div id="countryExploreScreen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="gameApp.exitCountry()">⬅️ Volver al Mapa</button>
+            <h2 id="countryName">Venezuela</h2>
+            <div class="country-flag" id="countryFlag">🇻🇪</div>
+        </div>
+
+        <div class="explore-container">
+            <!-- Información del País -->
+            <div class="country-info-card">
+                <div class="info-tabs">
+                    <button class="tab-btn active" onclick="gameApp.showTab('places')">🏛️ Lugares</button>
+                    <button class="tab-btn" onclick="gameApp.showTab('culture')">🎭 Cultura</button>
+                    <button class="tab-btn" onclick="gameApp.showTab('nature')">🌿 Naturaleza</button>
+                    <button class="tab-btn" onclick="gameApp.showTab('facts')">📖 Datos</button>
+                </div>
+
+                <div class="tab-content active" id="placesTab">
+                    <div class="places-grid" id="placesGrid">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="cultureTab">
+                    <div id="cultureContent">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="natureTab">
+                    <div id="natureContent">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="factsTab">
+                    <div id="factsContent">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de Juegos -->
+            <div class="games-section">
+                <h3>🎮 ¡Juega y Aprende!</h3>
+                <div class="games-menu">
+                    <button class="game-btn" onclick="gameApp.startGame('memory-flags')">
+                        🧠 Memoria: Banderas
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('memory-capitals')">
+                        🏙️ Memoria: Capitales
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('maze')">
+                        🌀 Laberinto
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('find-it')">
+                        🔍 ¿Dónde está?
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('puzzle')">
+                        🧩 Rompecabezas
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('trivia')">
+                        ❓ Trivia Rápida
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('sounds')">
+                        🎵 Adivina el Sonido
+                    </button>
+                    <button class="game-btn" onclick="gameApp.startGame('dress-up')">
+                        👗 Vestir Personaje
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Juegos -->
+    <div id="gameScreen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="gameApp.exitGame()">⬅️ Salir del Juego</button>
+            <h2 id="gameTitle">Juego</h2>
+            <div class="game-score">
+                <span>⭐ <span id="gameScore">0</span></span>
+                <span>⏱️ <span id="gameTime">0</span>s</span>
+            </div>
+        </div>
+
+        <div id="gameContainer" class="game-container">
+            <!-- El contenido del juego se carga dinámicamente -->
+        </div>
+
+        <div class="game-controls">
+            <button class="btn btn-secondary" onclick="gameApp.restartGame()">🔄 Reintentar</button>
+            <button class="btn btn-primary" id="gameHintBtn" onclick="gameApp.showHint()">💡 Pista</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Victoria del Juego -->
+    <div id="victoryScreen" class="screen victory-overlay">
+        <div class="victory-container">
+            <div class="confetti"></div>
+            <h2 class="victory-title">🎉 ¡FELICITACIONES! 🎉</h2>
+            <div class="victory-stars">⭐⭐⭐</div>
+            <p class="victory-message" id="victoryMessage">¡Lo lograste!</p>
+            <div class="victory-rewards">
+                <div class="reward-item">
+                    <span class="reward-icon">🏆</span>
+                    <span class="reward-text" id="pointsEarned">+50 puntos</span>
+                </div>
+                <div class="reward-item">
+                    <span class="reward-icon">🎖️</span>
+                    <span class="reward-text" id="badgeEarned">Nueva medalla</span>
+                </div>
+            </div>
+            <div class="victory-buttons">
+                <button class="btn btn-primary btn-large" onclick="gameApp.nextCountry()">
+                    ✈️ Viajar a Otro País
+                </button>
+                <button class="btn btn-secondary" onclick="gameApp.playAgain()">
+                    🎮 Jugar de Nuevo
+                </button>
+                <button class="btn btn-secondary" onclick="gameApp.showScreen('homeScreen')">
+                    🏠 Ir al Inicio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla del Pasaporte -->
+    <div id="passportScreen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="gameApp.showScreen('homeScreen')">⬅️ Inicio</button>
+            <h2>🎒 Mi Pasaporte de Viajero</h2>
+        </div>
+
+        <div class="passport-container">
+            <div class="passport-cover">
+                <div class="passport-title">PASAPORTE DEL EXPLORADOR</div>
+                <div class="passport-avatar">
+                    <img src="assets/images/explorer-kid.png" alt="Tu Avatar" onerror="this.textContent='👦'">
+                </div>
+                <div class="passport-name" id="explorerName">Explorador</div>
+                <div class="passport-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="countriesVisited">0</span>
+                        <span class="stat-label">Países Visitados</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="totalStamps">0</span>
+                        <span class="stat-label">Sellos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="continentsVisited">0</span>
+                        <span class="stat-label">Continentes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stamps-section">
+                <h3>📮 Mis Sellos de Viaje</h3>
+                <div class="stamps-grid" id="stampsGrid">
+                    <!-- Los sellos se añaden dinámicamente -->
+                    <div class="empty-stamps">
+                        <p>¡Aún no tienes sellos!</p>
+                        <p>Visita países y completa juegos para coleccionarlos 🌍</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="countries-visited-section">
+                <h3>🗺️ Países que he Visitado</h3>
+                <div class="visited-countries-list" id="visitedCountriesList">
+                    <!-- Lista de países visitados -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Logros -->
+    <div id="achievementsScreen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="gameApp.showScreen('homeScreen')">⬅️ Inicio</button>
+            <h2>🏆 Mis Logros y Medallas</h2>
+        </div>
+
+        <div class="achievements-container">
+            <div class="achievements-summary">
+                <div class="achievement-stat">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="totalAchievements">0</div>
+                    <div class="stat-name">Logros Desbloqueados</div>
+                </div>
+                <div class="achievement-stat">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="totalPointsDisplay">0</div>
+                    <div class="stat-name">Puntos Totales</div>
+                </div>
+                <div class="achievement-stat">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="streakDays">0</div>
+                    <div class="stat-name">Días Seguidos</div>
+                </div>
+            </div>
+
+            <div class="achievements-categories">
+                <h3>🎖️ Medallas</h3>
+                <div class="badges-grid" id="badgesGrid">
+                    <!-- Las medallas se generan dinámicamente -->
+                </div>
+            </div>
+
+            <div class="unlockables-section">
+                <h3>🔓 Próximos Desafíos</h3>
+                <div class="unlockables-list" id="unlockablesList">
+                    <!-- Logros por desbloquear -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla del Chat con el Agente IA -->
+    <div id="chatScreen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" onclick="gameApp.showScreen('homeScreen')">⬅️ Inicio</button>
+            <h2>🤖 Tu Guía Inteligente</h2>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-character">
+                <img src="assets/images/ai-guide.png" alt="Guía" onerror="this.textContent='🤖'" class="guide-avatar">
+                <p class="guide-name">Guía Explorador</p>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        ¡Hola! Soy tu guía de viajes. Puedes preguntarme sobre cualquier país del mundo. 
+                        ¿Qué te gustaría saber? 🌍✨
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-questions">
+                <button class="quick-btn" onclick="gameApp.askQuestion('¿Qué idioma se habla en Venezuela?')">
+                    💬 ¿Qué idioma hablan aquí?
+                </button>
+                <button class="quick-btn" onclick="gameApp.askQuestion('¿Qué se come en este país?')">
+                    🍽️ ¿Qué comen?
+                </button>
+                <button class="quick-btn" onclick="gameApp.askQuestion('Cuéntame algo interesante')">
+                    ✨ Algo interesante
+                </button>
+                <button class="quick-btn" onclick="gameApp.askQuestion('¿Por qué es famoso este país?')">
+                    🌟 ¿Por qué es famoso?
+                </button>
+            </div>
+
+            <div class="chat-input-area">
+                <input 
+                    type="text" 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Escribe tu pregunta..."
+                    onkeypress="if(event.key==='Enter') gameApp.sendMessage()"
+                >
+                <button class="btn-send" onclick="gameApp.sendMessage()">
+                    📤
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/modules/storage.js"></script>
+    <script src="js/modules/animations.js"></script>
+    <script src="js/modules/audio.js"></script>
+    <script src="js/modules/chatAgent.js"></script>
+    <script src="data/countries.js"></script>
+    <script src="data/achievements.js"></script>
+    <script src="js/games/memoryFlags.js"></script>
+    <script src="js/games/memoryCapitals.js"></script>
+    <script src="js/games/maze.js"></script>
+    <script src="js/games/findIt.js"></script>
+    <script src="js/games/puzzle.js"></script>
+    <script src="js/games/trivia.js"></script>
+    <script src="js/games/sounds.js"></script>
+    <script src="js/games/dressUp.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
