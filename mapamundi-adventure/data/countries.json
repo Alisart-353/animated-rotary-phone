@@ -1,0 +1,169 @@
+{
+  "venezuela": {
+    "name": "Venezuela",
+    "capital": "Caracas",
+    "continent": "América del Sur",
+    "flag": "🇻🇪",
+    "language": "Español",
+    "currency": "Bolívar",
+    "population": "28 millones",
+    "funFact": "¡Tiene el salto de agua más alto del mundo!",
+    "coordinates": { "lat": 8, "lng": -66 },
+    "color": "#FFD700",
+    "landmarks": [
+      {
+        "name": "Salto Ángel",
+        "type": "natural",
+        "description": "La cascada más alta del mundo con 979 metros",
+        "emoji": "🏞️",
+        "fact": "Es 15 veces más alta que las Cataratas del Niágara"
+      },
+      {
+        "name": "Plaza Bolívar",
+        "type": "cultural",
+        "description": "Monumento al Libertador Simón Bolívar",
+        "emoji": "🗿",
+        "fact": "Simón Bolívar liberó 5 países de América del Sur"
+      },
+      {
+        "name": "Los Andes",
+        "type": "natural",
+        "description": "Montañas con nieve en un país tropical",
+        "emoji": "⛰️",
+        "fact": "Aquí puedes ver nieve cerca de la playa"
+      },
+      {
+        "name": "Los Roques",
+        "type": "natural",
+        "description": "Archipiélago de playas paradisíacas",
+        "emoji": "🏝️",
+        "fact": "Tiene las playas más cristalinas del Caribe"
+      },
+      {
+        "name": "Médanos de Coro",
+        "type": "natural",
+        "description": "Desierto junto al mar",
+        "emoji": "🏜️",
+        "fact": "Dunas de arena que se mueven con el viento"
+      }
+    ],
+    "culture": {
+      "food": ["Arepa", "Pabellón Criollo", "Hallaca", "Tequeños"],
+      "music": "Joropo",
+      "dance": "Joropo",
+      "clothing": "Liqui Liqui",
+      "animals": ["Oso Frontino", "Anaconda", "Capibara", "Guacamaya"]
+    },
+    "trivia": [
+      {
+        "question": "¿Cuál es la capital de Venezuela?",
+        "options": ["Maracaibo", "Caracas", "Valencia", "Barquisimeto"],
+        "correct": 1
+      },
+      {
+        "question": "¿Qué idioma se habla en Venezuela?",
+        "options": ["Portugués", "Inglés", "Español", "Francés"],
+        "correct": 2
+      },
+      {
+        "question": "¿Cuál es el salto de agua más alto del mundo?",
+        "options": ["Niágara", "Iguazú", "Salto Ángel", "Victoria"],
+        "correct": 2
+      },
+      {
+        "question": "¿Quién fue Simón Bolívar?",
+        "options": ["Un rey", "El Libertador", "Un pirata", "Un explorador"],
+        "correct": 1
+      },
+      {
+        "question": "¿Cuál es la comida típica venezolana?",
+        "options": ["Taco", "Arepa", "Pizza", "Sushi"],
+        "correct": 1
+      }
+    ]
+  },
+  "mexico": {
+    "name": "México",
+    "capital": "Ciudad de México",
+    "continent": "América del Norte",
+    "flag": "🇲🇽",
+    "language": "Español",
+    "currency": "Peso Mexicano",
+    "population": "126 millones",
+    "funFact": "¡Hogar de las pirámides aztecas y mayas!",
+    "coordinates": { "lat": 23, "lng": -102 },
+    "color": "#006847",
+    "landmarks": [
+      {
+        "name": "Chichén Itzá",
+        "type": "cultural",
+        "description": "Pirámide maya antigua",
+        "emoji": "🏛️",
+        "fact": "Una de las 7 maravillas del mundo moderno"
+      },
+      {
+        "name": "Cenotes",
+        "type": "natural",
+        "description": "Piscinas naturales subterráneas",
+        "emoji": "💧",
+        "fact": "Los mayas creían que eran portales sagrados"
+      }
+    ],
+    "culture": {
+      "food": ["Tacos", "Tamales", "Mole", "Pozole"],
+      "music": "Mariachi",
+      "dance": "Jarabe Tapatío",
+      "clothing": "Charro",
+      "animals": ["Axolote", "Jaguar", "Quetzal", "Mariposa Monarca"]
+    },
+    "trivia": [
+      {
+        "question": "¿Cuál es la capital de México?",
+        "options": ["Guadalajara", "Monterrey", "Ciudad de México", "Cancún"],
+        "correct": 2
+      }
+    ]
+  },
+  "japan": {
+    "name": "Japón",
+    "capital": "Tokio",
+    "continent": "Asia",
+    "flag": "🇯🇵",
+    "language": "Japonés",
+    "currency": "Yen",
+    "population": "125 millones",
+    "funFact": "¡Tierra de los samurái y la tecnología avanzada!",
+    "coordinates": { "lat": 36, "lng": 138 },
+    "color": "#BC002D",
+    "landmarks": [
+      {
+        "name": "Monte Fuji",
+        "type": "natural",
+        "description": "Volcán sagrado y montaña más alta de Japón",
+        "emoji": "🗻",
+        "fact": "Es un símbolo nacional y patrimonio de la humanidad"
+      },
+      {
+        "name": "Templos de Kioto",
+        "type": "cultural",
+        "description": "Más de 2000 templos y santuarios",
+        "emoji": "⛩️",
+        "fact": "Algunos tienen más de 1000 años de antigüedad"
+      }
+    ],
+    "culture": {
+      "food": ["Sushi", "Ramen", "Tempura", "Takoyaki"],
+      "music": "J-Pop",
+      "dance": "Bon Odori",
+      "clothing": "Kimono",
+      "animals": ["Macaco Japonés", "Tanuki", "Grulla", "Ciervo de Nara"]
+    },
+    "trivia": [
+      {
+        "question": "¿Cuál es la capital de Japón?",
+        "options": ["Osaka", "Kioto", "Tokio", "Hiroshima"],
+        "correct": 2
+      }
+    ]
+  }
+}

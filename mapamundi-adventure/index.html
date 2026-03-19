@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mi Primer Mapamundi Inteligente - Aventura Mundial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de Carga -->
+    <div id="loadingScreen" class="screen active">
+        <div class="loading-content">
+            <div class="plane-animation">✈️</div>
+            <h1 class="loading-title">🌍 Mi Primer Mapamundi</h1>
+            <p class="loading-subtitle">Preparando tu aventura...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla Principal: Mapamundi -->
+    <div id="mapScreen" class="screen">
+        <header class="main-header">
+            <div class="header-left">
+                <h1>✈️ Mi Aventura Mundial</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" id="btnPassport" title="Mi Pasaporte">
+                    🎒 <span class="badge" id="countriesVisited">0</span>
+                </button>
+                <button class="btn-icon" id="btnTrophies" title="Mis Logros">
+                    🏆 <span class="badge" id="totalPoints">0</span>
+                </button>
+                <button class="btn-icon" id="btnAI" title="Asistente Virtual">
+                    🤖
+                </button>
+            </div>
+        </header>
+
+        <div class="map-container">
+            <svg id="worldMap" viewBox="0 0 1000 500">
+                <!-- El mapa se generará dinámicamente -->
+            </svg>
+            <div id="countriesLayer"></div>
+        </div>
+
+        <div class="bottom-controls">
+            <button class="btn-primary btn-large pulse" id="btnStartAdventure">
+                🌎 ¡Iniciar Aventura!
+            </button>
+            <button class="btn-secondary" id="btnRandomCountry" style="display: none;">
+                🎲 País Sorpresa
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Viaje (Animación del Avión) -->
+    <div id="travelScreen" class="screen">
+        <div class="sky-background">
+            <div class="clouds">
+                <div class="cloud"></div>
+                <div class="cloud"></div>
+                <div class="cloud"></div>
+            </div>
+            <div class="traveling-plane">✈️</div>
+        </div>
+        <div class="travel-info">
+            <h2 id="travelDestination">Viajando a...</h2>
+            <p id="travelFact"></p>
+        </div>
+    </div>
+
+    <!-- Pantalla de Exploración del País -->
+    <div id="countryScreen" class="screen">
+        <header class="country-header">
+            <button class="btn-back" id="btnBackToMap">⬅️ Mapa</button>
+            <div class="country-title">
+                <h1 id="countryName"></h1>
+                <p id="countryCapital"></p>
+            </div>
+            <div class="country-score">
+                <span id="countryPoints">0 pts</span>
+            </div>
+        </header>
+
+        <div class="country-content">
+            <!-- Tarjeta de Información -->
+            <div class="country-card info-card">
+                <div class="country-flag" id="countryFlag"></div>
+                <div class="country-info">
+                    <div class="info-item">
+                        <span class="info-label">🗣️ Idioma:</span>
+                        <span id="countryLanguage"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">💰 Moneda:</span>
+                        <span id="countryCurrency"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">👥 Población:</span>
+                        <span id="countryPopulation"></span>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="fact-icon">✨</span>
+                        <span id="countryFunFact"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lugares para Explorar -->
+            <div class="country-card">
+                <h2>📍 Lugares para Explorar</h2>
+                <div class="landmarks-grid" id="landmarksGrid"></div>
+            </div>
+
+            <!-- Cultura -->
+            <div class="country-card">
+                <h2>🎭 Cultura y Tradiciones</h2>
+                <div class="culture-section">
+                    <div class="culture-item">
+                        <h3>🍴 Comida Típica</h3>
+                        <div id="countryFood"></div>
+                    </div>
+                    <div class="culture-item">
+                        <h3>🎵 Música</h3>
+                        <div id="countryMusic"></div>
+                    </div>
+                    <div class="culture-item">
+                        <h3>🦁 Animales</h3>
+                        <div id="countryAnimals"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Juegos -->
+            <div class="country-card">
+                <h2>🎮 ¡Juega y Aprende!</h2>
+                <div class="games-grid">
+                    <button class="game-btn" data-game="memory-flags">
+                        <span class="game-icon">🎴</span>
+                        <span class="game-name">Memoria de Banderas</span>
+                    </button>
+                    <button class="game-btn" data-game="memory-capitals">
+                        <span class="game-icon">🧠</span>
+                        <span class="game-name">Capitales</span>
+                    </button>
+                    <button class="game-btn" data-game="maze">
+                        <span class="game-icon">🗺️</span>
+                        <span class="game-name">Laberinto</span>
+                    </button>
+                    <button class="game-btn" data-game="find-it">
+                        <span class="game-icon">🔍</span>
+                        <span class="game-name">¿Dónde está?</span>
+                    </button>
+                    <button class="game-btn" data-game="puzzle">
+                        <span class="game-icon">🧩</span>
+                        <span class="game-name">Rompecabezas</span>
+                    </button>
+                    <button class="game-btn" data-game="trivia">
+                        <span class="game-icon">❓</span>
+                        <span class="game-name">Trivia</span>
+                    </button>
+                    <button class="game-btn" data-game="locate-capital">
+                        <span class="game-icon">📍</span>
+                        <span class="game-name">Ubicar Capital</span>
+                    </button>
+                    <button class="game-btn" data-game="sounds">
+                        <span class="game-icon">🎵</span>
+                        <span class="game-name">Sonidos</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="country-footer">
+            <button class="btn-secondary" id="btnAskAI">
+                🤖 Pregunta al Asistente
+            </button>
+            <button class="btn-primary" id="btnNextCountry">
+                ✈️ Viajar a Otro País
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Juego -->
+    <div id="gameScreen" class="screen">
+        <header class="game-header">
+            <button class="btn-back" id="btnBackToCountry">⬅️ Volver</button>
+            <div class="game-title">
+                <h2 id="gameTitle"></h2>
+            </div>
+            <div class="game-score">
+                <span id="gameScore">0 pts</span>
+            </div>
+        </header>
+
+        <div class="game-container" id="gameContainer">
+            <!-- El juego se cargará dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Modal de Pasaporte -->
+    <div id="passportModal" class="modal">
+        <div class="modal-content passport">
+            <button class="modal-close">&times;</button>
+            <h2>🎒 Mi Pasaporte de Viajero</h2>
+            <div class="passport-stats">
+                <div class="stat">
+                    <div class="stat-value" id="passportCountries">0</div>
+                    <div class="stat-label">Países Visitados</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="passportGames">0</div>
+                    <div class="stat-label">Juegos Completados</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="passportPoints">0</div>
+                    <div class="stat-label">Puntos Totales</div>
+                </div>
+            </div>
+            <div class="passport-stamps" id="passportStamps"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Logros -->
+    <div id="trophiesModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>🏆 Mis Logros</h2>
+            <div class="trophies-grid" id="trophiesGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Asistente IA -->
+    <div id="aiModal" class="modal">
+        <div class="modal-content ai-chat">
+            <button class="modal-close">&times;</button>
+            <div class="ai-header">
+                <div class="ai-avatar">🤖</div>
+                <div>
+                    <h2>Tu Asistente Viajero</h2>
+                    <p>¡Pregúntame lo que quieras!</p>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Escribe tu pregunta...">
+                <button id="btnSendMessage">Enviar</button>
+            </div>
+            <div class="quick-questions">
+                <button class="quick-btn" data-question="¿Qué idioma hablan aquí?">🗣️ ¿Qué idioma?</button>
+                <button class="quick-btn" data-question="¿Qué comen aquí?">🍴 ¿Qué comen?</button>
+                <button class="quick-btn" data-question="¿Qué animales hay?">🦁 ¿Qué animales?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Celebración -->
+    <div id="celebrationModal" class="modal">
+        <div class="modal-content celebration">
+            <div class="celebration-animation">
+                <div class="confetti"></div>
+                <div class="trophy-big">🏆</div>
+            </div>
+            <h2 id="celebrationTitle">¡Felicitaciones!</h2>
+            <p id="celebrationMessage"></p>
+            <div class="celebration-reward">
+                <span class="reward-points" id="rewardPoints">+100 pts</span>
+            </div>
+            <button class="btn-primary" id="btnCelebrationClose">¡Continuar!</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/progressSystem.js"></script>
+    <script src="js/aiAgent.js"></script>
+    <script src="js/travelEngine.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
