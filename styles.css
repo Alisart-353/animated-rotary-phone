@@ -1,0 +1,379 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6ff;
+  --panel: #ffffff;
+  --accent: #ff7a59;
+  --accent-dark: #ff5e34;
+  --secondary: #4c6ef5;
+  --text: #1f2a44;
+  --muted: #6c7a98;
+  --success: #2ecc71;
+  --warning: #f7b731;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: #ffffff;
+  border-bottom: 2px solid #e5e9ff;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand h1 {
+  font-size: 1.6rem;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.logo {
+  font-size: 2.5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 24px 32px 60px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(31, 42, 68, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel h2 {
+  font-size: 1.2rem;
+}
+
+.map-card {
+  background: linear-gradient(180deg, #d7e3ff, #f8fbff);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 320px;
+}
+
+.map {
+  position: relative;
+  border-radius: 16px;
+  background: radial-gradient(circle at top, #a0d8ef 0%, #c3e8ff 40%, #b9f1d0 100%);
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 2px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+}
+
+.map-pin {
+  padding: 6px 12px;
+  background: #ffffff;
+  border-radius: 999px;
+  position: absolute;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(31, 42, 68, 0.12);
+}
+
+.map-pin[data-country="venezuela"] {
+  top: 60px;
+  left: 60px;
+}
+
+.map-pin[data-country="brasil"] {
+  bottom: 60px;
+  left: 120px;
+}
+
+.map-pin[data-country="japon"] {
+  top: 40px;
+  right: 70px;
+}
+
+.map-pin.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-plane {
+  position: absolute;
+  font-size: 2rem;
+  transition: transform 1s ease;
+}
+
+.map-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.primary,
+.secondary,
+.ghost {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 8px 15px rgba(255, 122, 89, 0.35);
+}
+
+.secondary {
+  background: var(--secondary);
+  color: #ffffff;
+  box-shadow: 0 8px 15px rgba(76, 110, 245, 0.35);
+}
+
+.ghost {
+  background: #f1f3ff;
+  color: var(--secondary);
+}
+
+.primary:disabled,
+.secondary:disabled,
+.ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.primary:hover,
+.secondary:hover,
+.ghost:hover {
+  transform: translateY(-1px);
+}
+
+.country-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.country-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress {
+  background: #f6f7ff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.progress-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.highlights {
+  display: grid;
+  gap: 10px;
+}
+
+.highlight-card {
+  display: flex;
+  gap: 12px;
+  background: #f9fafc;
+  padding: 12px;
+  border-radius: 14px;
+  align-items: center;
+}
+
+.highlight-icon {
+  font-size: 1.4rem;
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.games-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.game-card {
+  background: #f7f8ff;
+  padding: 14px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-card h4 {
+  font-size: 1rem;
+}
+
+.game-card .game-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.agent-card {
+  background: #f9f9ff;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 260px;
+}
+
+.agent-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  padding: 10px 12px;
+  border-radius: 12px;
+  max-width: 90%;
+}
+
+.message.agent {
+  background: #ffffff;
+  border: 1px solid #e3e8ff;
+}
+
+.message.user {
+  background: #ffe5db;
+  align-self: flex-end;
+}
+
+.agent-input {
+  display: flex;
+  gap: 8px;
+}
+
+.agent-input input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d6dcff;
+}
+
+.passport-content,
+.achievements {
+  display: grid;
+  gap: 12px;
+}
+
+.passport-stamp,
+.achievement {
+  background: #f6f7ff;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.passport-stamp span {
+  font-weight: 700;
+}
+
+.achievement.badge {
+  background: #fff4d6;
+  border: 2px dashed #f7b731;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 68, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 360px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .map-actions {
+    flex-direction: column;
+  }
+
+  .stage-actions {
+    flex-direction: column;
+  }
+}

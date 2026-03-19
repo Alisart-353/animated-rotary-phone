@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi Primer Mapamundi Inteligente</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🧭</span>
+        <div>
+          <h1>Mi Primer Mapamundi Inteligente</h1>
+          <p>Convertir el aprendizaje del mundo en una aventura inolvidable para niños.</p>
+        </div>
+      </div>
+      <button id="startTripBtn" class="primary">🌎 Iniciar viaje</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel map-panel">
+        <h2>Mapamundi interactivo</h2>
+        <div class="map-card">
+          <div id="map" class="map">
+            <div class="map-pin" data-country="venezuela">🇻🇪 Venezuela</div>
+            <div class="map-pin locked" data-country="brasil">🇧🇷 Brasil</div>
+            <div class="map-pin locked" data-country="japon">🇯🇵 Japón</div>
+            <div class="map-plane" id="plane">✈️</div>
+          </div>
+          <div class="map-actions">
+            <button id="randomCountryBtn" class="secondary">🎲 País aleatorio</button>
+            <button id="openPassportBtn" class="secondary">🎒 Pasaporte</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel journey-panel">
+        <h2>Exploración del país</h2>
+        <div id="countryStage" class="country-stage">
+          <div class="country-header">
+            <div>
+              <h3 id="countryName">Selecciona un país</h3>
+              <p id="countryTagline">¡Prepárate para despegar!</p>
+            </div>
+            <div class="progress">
+              <div class="progress-label">⭐ Puntos</div>
+              <div id="points" class="progress-value">0</div>
+            </div>
+          </div>
+          <div id="countryHighlights" class="highlights"></div>
+          <div class="stage-actions">
+            <button id="exploreBtn" class="primary" disabled>🚶 Explorar</button>
+            <button id="playGamesBtn" class="secondary" disabled>🎮 Jugar</button>
+            <button id="nextCountryBtn" class="ghost" disabled>✈️ Viajar a otro país</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel games-panel">
+        <h2>Juegos del país</h2>
+        <div id="gamesContainer" class="games-grid"></div>
+      </section>
+
+      <section class="panel agent-panel">
+        <h2>Agente inteligente</h2>
+        <div class="agent-card">
+          <div id="agentMessages" class="agent-messages"></div>
+          <div class="agent-input">
+            <input id="agentInput" type="text" placeholder="Pregunta algo sobre el país..." />
+            <button id="agentSendBtn" class="primary">💬 Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel passport-panel" id="passportPanel">
+        <h2>🎒 Pasaporte del viajero</h2>
+        <div id="passportContent" class="passport-content"></div>
+      </section>
+
+      <section class="panel achievements-panel">
+        <h2>🏆 Logros</h2>
+        <div id="achievements" class="achievements"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Diseñado para niños curiosos de 5 a 10 años.</p>
+    </footer>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+        <button id="modalClose" class="primary">¡Genial!</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
