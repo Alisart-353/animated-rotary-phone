@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Primer Mapamundi Inteligente</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">🗺️</span>
+        <div>
+          <h1>Mi Primer Mapamundi Inteligente</h1>
+          <p>Convierte el aprendizaje del mundo en una aventura inolvidable.</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud-card">
+          <span class="hud-label">Puntos</span>
+          <span id="points">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Nivel</span>
+          <span id="level">1</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Pasaporte</span>
+          <span id="passport-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <section class="panel map-panel">
+        <div class="panel-header">
+          <h2>🌍 Mapamundi interactivo</h2>
+          <button id="start-trip" class="primary">🌎 Iniciar viaje</button>
+        </div>
+        <div class="map-area">
+          <div class="globe">
+            <div class="globe-highlight" id="country-highlight">Venezuela</div>
+          </div>
+          <div class="plane" id="plane">✈️</div>
+        </div>
+        <div class="travel-controls">
+          <label for="country-select">Elige tu destino</label>
+          <select id="country-select"></select>
+          <button id="random-trip" class="secondary">🎲 Viaje sorpresa</button>
+        </div>
+      </section>
+
+      <section class="panel country-panel">
+        <div class="panel-header">
+          <h2 id="country-title">🇻🇪 Venezuela</h2>
+          <div class="badge-group" id="country-badges"></div>
+        </div>
+        <div class="country-info" id="country-info"></div>
+        <div class="explore-grid" id="explore-grid"></div>
+      </section>
+
+      <section class="panel games-panel">
+        <div class="panel-header">
+          <h2>🎮 Juegos del país</h2>
+          <button id="next-game" class="secondary">Cambiar juego</button>
+        </div>
+        <div class="game-stage" id="game-stage"></div>
+      </section>
+
+      <section class="panel passport-panel">
+        <div class="panel-header">
+          <h2>🎒 Pasaporte del viajero</h2>
+          <button id="new-country" class="primary">✈️ Viajar a otro país</button>
+        </div>
+        <div class="passport">
+          <div class="passport-stamps" id="passport-stamps"></div>
+          <div class="passport-achievements" id="passport-achievements"></div>
+        </div>
+      </section>
+
+      <section class="panel chat-panel">
+        <div class="panel-header">
+          <h2>🤖 Amigo explorador</h2>
+          <span class="status">En línea</span>
+        </div>
+        <div class="chat-window" id="chat-window"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Pregunta algo sobre el país..."
+            autocomplete="off"
+          />
+          <button class="primary" type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Aprende jugando, explora y colecciona recuerdos del mundo.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
