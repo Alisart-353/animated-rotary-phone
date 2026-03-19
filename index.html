@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mi Primer Mapamundi Inteligente - Aventura Mundial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de Inicio -->
+    <div id="welcome-screen" class="screen active">
+        <div class="stars"></div>
+        <div class="welcome-content">
+            <h1 class="title-animated">🌍 Mi Primer Mapamundi Inteligente</h1>
+            <p class="subtitle">¡Viaja por el mundo y aprende jugando!</p>
+            <div class="airplane-intro">✈️</div>
+            <button id="start-journey-btn" class="btn-primary pulse">
+                🌎 Iniciar Mi Aventura
+            </button>
+            <div class="passport-preview">
+                <div class="passport-icon">🎒</div>
+                <p>Tu pasaporte del viajero te espera...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla del Mapa Mundial -->
+    <div id="map-screen" class="screen">
+        <div class="header">
+            <div class="logo">🌍 Mapamundi</div>
+            <div class="user-stats">
+                <div class="stat">
+                    <span class="icon">⭐</span>
+                    <span id="total-points">0</span>
+                </div>
+                <div class="stat">
+                    <span class="icon">🏆</span>
+                    <span id="total-countries">0</span>
+                </div>
+                <button id="passport-btn" class="btn-icon">🎒</button>
+                <button id="ai-assistant-btn" class="btn-icon">🤖</button>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <svg id="world-map" viewBox="0 0 1000 500">
+                <!-- Simplified world map with clickable countries -->
+                <defs>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Venezuela -->
+                <g id="country-venezuela" class="country" data-country="venezuela">
+                    <path d="M 280 220 L 320 215 L 330 225 L 325 235 L 310 240 L 285 235 Z" fill="#FFD700"/>
+                    <circle cx="305" cy="227" r="8" class="country-marker"/>
+                    <text x="305" y="232" class="country-label">🇻🇪</text>
+                </g>
+
+                <!-- Mexico -->
+                <g id="country-mexico" class="country" data-country="mexico">
+                    <path d="M 150 200 L 200 195 L 210 210 L 195 220 L 160 215 Z" fill="#90EE90"/>
+                    <circle cx="180" cy="208" r="8" class="country-marker"/>
+                    <text x="180" y="213" class="country-label">🇲🇽</text>
+                </g>
+
+                <!-- España -->
+                <g id="country-spain" class="country" data-country="spain">
+                    <path d="M 480 180 L 510 175 L 520 185 L 510 195 L 485 190 Z" fill="#FFB6C1"/>
+                    <circle cx="500" cy="185" r="8" class="country-marker"/>
+                    <text x="500" y="190" class="country-label">🇪🇸</text>
+                </g>
+
+                <!-- Francia -->
+                <g id="country-france" class="country" data-country="france">
+                    <path d="M 490 160 L 515 155 L 525 165 L 515 175 L 495 170 Z" fill="#87CEEB"/>
+                    <circle cx="510" cy="165" r="8" class="country-marker"/>
+                    <text x="510" y="170" class="country-label">🇫🇷</text>
+                </g>
+
+                <!-- Italia -->
+                <g id="country-italy" class="country" data-country="italy">
+                    <path d="M 530 175 L 550 170 L 555 185 L 545 195 L 535 185 Z" fill="#98FB98"/>
+                    <circle cx="542" cy="182" r="8" class="country-marker"/>
+                    <text x="542" y="187" class="country-label">🇮🇹</text>
+                </g>
+
+                <!-- Egipto -->
+                <g id="country-egypt" class="country" data-country="egypt">
+                    <path d="M 550 220 L 575 215 L 580 230 L 570 240 L 555 235 Z" fill="#F0E68C"/>
+                    <circle cx="565" cy="228" r="8" class="country-marker"/>
+                    <text x="565" y="233" class="country-label">🇪🇬</text>
+                </g>
+
+                <!-- Japón -->
+                <g id="country-japan" class="country" data-country="japan">
+                    <path d="M 850 190 L 870 185 L 875 200 L 865 210 L 855 200 Z" fill="#FFB6C1"/>
+                    <circle cx="862" cy="198" r="8" class="country-marker"/>
+                    <text x="862" y="203" class="country-label">🇯🇵</text>
+                </g>
+
+                <!-- China -->
+                <g id="country-china" class="country" data-country="china">
+                    <path d="M 780 180 L 830 175 L 840 195 L 820 210 L 790 200 Z" fill="#FFE4B5"/>
+                    <circle cx="810" cy="192" r="8" class="country-marker"/>
+                    <text x="810" y="197" class="country-label">🇨🇳</text>
+                </g>
+
+                <!-- Australia -->
+                <g id="country-australia" class="country" data-country="australia">
+                    <path d="M 820 350 L 880 345 L 890 370 L 870 385 L 830 375 Z" fill="#DDA0DD"/>
+                    <circle cx="855" cy="365" r="8" class="country-marker"/>
+                    <text x="855" y="370" class="country-label">🇦🇺</text>
+                </g>
+
+                <!-- Brasil -->
+                <g id="country-brazil" class="country" data-country="brazil">
+                    <path d="M 320 280 L 380 275 L 390 310 L 370 330 L 330 320 Z" fill="#98FB98"/>
+                    <circle cx="355" cy="305" r="8" class="country-marker"/>
+                    <text x="355" y="310" class="country-label">🇧🇷</text>
+                </g>
+            </svg>
+
+            <div id="airplane" class="airplane">✈️</div>
+        </div>
+
+        <div class="map-instructions">
+            <p>✨ Haz clic en un país para viajar ✨</p>
+        </div>
+    </div>
+
+    <!-- Pantalla de Viaje (Animación del Avión) -->
+    <div id="travel-screen" class="screen">
+        <div class="travel-animation">
+            <div class="clouds"></div>
+            <div class="airplane-flying">✈️</div>
+            <div class="travel-info">
+                <h2 id="travel-destination">Viajando a...</h2>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Exploración del País -->
+    <div id="country-screen" class="screen">
+        <div class="country-header">
+            <button id="back-to-map-btn" class="btn-back">← Mapa</button>
+            <h2 id="country-name">País</h2>
+            <div class="country-flag" id="country-flag">🏳️</div>
+        </div>
+
+        <div class="country-content">
+            <div class="country-info-card">
+                <div class="info-item">
+                    <span class="info-label">Capital:</span>
+                    <span id="country-capital">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Idioma:</span>
+                    <span id="country-language">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Población:</span>
+                    <span id="country-population">-</span>
+                </div>
+            </div>
+
+            <div class="exploration-section">
+                <h3>🗺️ Explora lugares increíbles</h3>
+                <div id="places-carousel" class="places-carousel"></div>
+            </div>
+
+            <div class="games-section">
+                <h3>🎮 Juegos y Actividades</h3>
+                <div class="games-grid" id="games-grid"></div>
+            </div>
+
+            <button id="complete-visit-btn" class="btn-primary">
+                ✈️ Viajar a Otro País
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Juegos -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <button id="exit-game-btn" class="btn-back">← Salir</button>
+            <h2 id="game-title">Juego</h2>
+            <div class="game-score">
+                <span>⭐ <span id="game-points">0</span></span>
+            </div>
+        </div>
+        <div id="game-container" class="game-container"></div>
+    </div>
+
+    <!-- Modal del Pasaporte -->
+    <div id="passport-modal" class="modal">
+        <div class="modal-content passport-content">
+            <button class="modal-close">×</button>
+            <h2>🎒 Mi Pasaporte del Viajero</h2>
+            <div class="passport-stats">
+                <div class="passport-stat">
+                    <div class="stat-value" id="passport-countries">0</div>
+                    <div class="stat-label">Países Visitados</div>
+                </div>
+                <div class="passport-stat">
+                    <div class="stat-value" id="passport-points">0</div>
+                    <div class="stat-label">Puntos Totales</div>
+                </div>
+                <div class="passport-stat">
+                    <div class="stat-value" id="passport-achievements">0</div>
+                    <div class="stat-label">Logros</div>
+                </div>
+            </div>
+            <div class="stamps-collection" id="stamps-collection"></div>
+            <div class="achievements-collection" id="achievements-collection"></div>
+        </div>
+    </div>
+
+    <!-- Modal del Asistente IA -->
+    <div id="ai-modal" class="modal">
+        <div class="modal-content ai-content">
+            <button class="modal-close">×</button>
+            <h2>🤖 Tu Guía de Viajes Inteligente</h2>
+            <div class="ai-chat" id="ai-chat">
+                <div class="ai-message bot">
+                    <div class="avatar">🤖</div>
+                    <div class="message">
+                        ¡Hola pequeño explorador! 👋 Soy tu guía de viajes. Pregúntame lo que quieras sobre los países que visites. ¿Qué te gustaría saber?
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <input type="text" id="ai-input" placeholder="Escribe tu pregunta...">
+                <button id="ai-send-btn">Enviar</button>
+            </div>
+            <div class="ai-suggestions">
+                <button class="suggestion-btn">¿Qué idioma hablan aquí?</button>
+                <button class="suggestion-btn">¿Qué comen?</button>
+                <button class="suggestion-btn">¿Cuál es el monumento más famoso?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recompensa -->
+    <div id="reward-modal" class="modal">
+        <div class="modal-content reward-content">
+            <div class="confetti"></div>
+            <h2>🎉 ¡Felicidades!</h2>
+            <div class="reward-message" id="reward-message"></div>
+            <div class="reward-stamp" id="reward-stamp"></div>
+            <div class="reward-points">
+                <span>+<span id="reward-points-value">100</span> ⭐</span>
+            </div>
+            <button id="reward-continue-btn" class="btn-primary">¡Continuar!</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIGGS57OihUBELTKXh8bllHAU2jdXvzn0pBSh+zPDhkj4KFV+16+qnVRQLRp/g8r5sIQUrgc7y2Yk2CBhkuezooVARDEyl4fG5ZRwFNo3V7859KQUofsz" type="audio/wav">
+    </audio>
+    <audio id="click-sound" src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgA"></audio>
+    <audio id="success-sound" src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgA"></audio>
+
+    <script src="data.js"></script>
+    <script src="games.js"></script>
+    <script src="ai-integration.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
